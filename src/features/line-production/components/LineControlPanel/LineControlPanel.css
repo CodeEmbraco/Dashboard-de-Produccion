@@ -1,38 +1,54 @@
 .line-control-panel {
   display: flex;
-  justify-content: flex-start;
-  border: 2px solid #008040;
-  border-radius: 10px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  width: 100%;
   background-color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  padding: 6px 10px;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #008040;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  padding: 14px 22px;
 }
 
-.line-control-panel table {
-  border-collapse: separate;
-  border-spacing: 6px 10px;
+.control-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 230px;
 }
 
-.line-control-panel td {
-  padding: 2px 5px;
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: #1e293b;
-  text-align: right;
+.control-label {
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: #334155;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
 }
 
-.line-control-panel input,
 .line-control-panel select {
-  padding: 6px 10px;
-  border-radius: 6px;
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 8px;
   border: 1.5px solid #006633;
-  width: 200px;
   background-color: #008040;
   color: #ffffff;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 700;
   outline: none;
   cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.line-control-panel select:hover,
+.line-control-panel select:focus {
+  background-color: #006b35;
+  box-shadow: 0 0 0 3px rgba(0, 128, 64, 0.18);
 }
 
 .line-control-panel option {

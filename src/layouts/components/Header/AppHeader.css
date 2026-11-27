@@ -108,3 +108,28 @@
   background: #006633;
   transform: translateY(-1px);
 }
+
+.header-help-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #ea5a00;
+  background-color: #ffffff;
+  color: #ea5a00;
+  font-size: 1.15rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(234, 90, 0, 0.15);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.header-help-btn:hover {
+  background-color: #ea5a00;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(234, 90, 0, 0.3);
+}

@@ -1,40 +1,78 @@
-import { horaSlotFormatter } from '@shared/utils/dateUtils';
-import { horasEsperadas, esHoraTerminada } from '@shared/utils/shiftUtils';
+import { horasEsperadas, esHoraTerminada, normalizeShiftCode } from '@shared/utils/shiftUtils';
 
-export const construirEsqueletoTabla = (fecha, turno, porHoraBD) => {
-  const horasDelTurno = horasEsperadas(String(turno));
+export const construirEsqueletoTabla = (fecha, turno, porHoraBD = []) => {
+  const turnoCodigo = normalizeShiftCode(turno);
 
-  return horasDelTurno.map((horaFija) => {
-    const item = porHoraBD.find((h) => Number(h.Hora) === horaFija);
-    const finalizada = esHoraTerminada(fecha, horaFija, turno);
-    const perdidasDB = item?.Perdidas?.RegistroDB;
+  // Filtramos los registros correspondientes al turno seleccionado (ej. 'D', 'E', 'F')
+  const registrosDelTurno = Array.isArray(porHoraBD)
+    ? porHoraBD
+      .filter((item) => {
+        if (!item?.Turno) return true;
+        return normalizeShiftCode(item.Turno) === turnoCodigo;
+      })
+      .sort((a, b) => Number(a.Orden ?? 0) - Number(b.Orden ?? 0))
+    : [];
 
-    const baseCalculada = finalizada ? item?.Perdidas?.MinutosCalculados || 0 : 0;
-    const justificada = perdidasDB?.PerdidaJustificada || 0;
+  // Si el backend ya devuelve los slots horarios del turno, los usamos directamente;
+  // de lo contrario, generamos el esqueleto base de respaldo para el turno.
+  const baseSlots =
+    registrosDelTurno.length > 0
+      ? registrosDelTurno
+      : horasEsperadas(turnoCodigo).map((slotStr, idx) => ({
+        Turno: turnoCodigo,
+        Hora: slotStr,
+        Hora_Slot: slotStr,
+        DuracionMinutos: slotStr.includes(':30') ? 30 : 60,
+        Orden: idx + 1,
+        ProduccionTotal: 0,
+        Modelos: '',
+        MetaEfectiva: 0,
+        Eficiencia: 0,
+        Perdidas: {
+          MinutosCalculados: 0,
+          RegistroDB: null
+        }
+      }));
+
+  return baseSlots.map((item, idx) => {
+    const horaSlot = item?.Hora_Slot || item?.Hora || '';
+    const duracionMinutos = Number(item?.DuracionMinutos) || 60;
+    const finalizada = esHoraTerminada(fecha, horaSlot, turnoCodigo);
+    const perdidasDB = item?.Perdidas?.RegistroDB || null;
+
+    const baseCalculada = finalizada
+      ? Number(item?.Perdidas?.MinutosCalculados) || 0
+      : 0;
+    const justificada = Number(perdidasDB?.PerdidaJustificada) || 0;
     const noJustificada = finalizada ? Math.max(0, baseCalculada - justificada) : 0;
 
     return {
-      hora: horaSlotFormatter(horaFija),
+      hora: horaSlot,
+      horaSlot,
+      turno: item?.Turno || turnoCodigo,
+      orden: Number(item?.Orden ?? idx + 1),
+      duracionMinutos,
+      eficiencia: Number(item?.Eficiencia ?? 0),
       finalizada,
-      real: item?.ProduccionTotal,
-      meta: item?.MetaEfectiva,
-      modelos: item?.Modelos,
+      real: Number(item?.ProduccionTotal ?? 0),
+      meta: Number(item?.MetaEfectiva ?? 0),
+      modelos: item?.Modelos || '',
       perdidaCalculada: finalizada ? baseCalculada : 0,
       perdidaJustificada: justificada,
       perdidaNoJustificada: finalizada ? noJustificada : 0,
-      minutosPerdida: perdidasDB ? perdidasDB.PerdidaJustificada : 0,
-      detalles:
-        perdidasDB && perdidasDB.PerdidaDetalle
-          ? perdidasDB.PerdidaDetalle.map((d) => ({
-              IdDetalle: d.IdDetalle,
-              minutos: d.Minutos,
-              motivo: d.Motivo,
-              maquina: d.Maquina || '',
-              observacion: d.Observacion || d.Observaciones || d.Detalle || ''
-            }))
-          : [],
-      supervisor: perdidasDB ? perdidasDB.Supervisor : '0',
-      lider: perdidasDB ? perdidasDB.Lider : '0'
+      minutosPerdida: justificada,
+      detalles: Array.isArray(perdidasDB?.PerdidaDetalle)
+        ? perdidasDB.PerdidaDetalle.map((d) => ({
+          IdDetalle: d.IdDetalle,
+          minutos: d.Minutos,
+          idMotivo: d.IdMotivo ?? d.Motivo,
+          motivo: d.IdMotivo ?? d.Motivo,
+          maquina: d.Maquina || '',
+          observacion: d.Observacion || d.Observaciones || d.Detalle || ''
+        }))
+        : [],
+      supervisor: perdidasDB?.Supervisor ?? '0',
+      lider: perdidasDB?.Lider ?? '0'
     };
   });
 };

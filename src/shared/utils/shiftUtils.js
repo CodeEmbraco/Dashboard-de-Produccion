@@ -148,23 +148,96 @@ export const calcularMetaProgresiva = (horasData, metaTurnoDB) => {
   return metaTurnoDB > 0 && metaAcumulada > metaTurnoDB ? metaTurnoDB : metaAcumulada;
 };
 
+const SHIFT_CODE_MAP = {
+  '1': 'D',
+  '2': 'E',
+  '3': 'F',
+  D: 'D',
+  E: 'E',
+  F: 'F',
+  T1: 'D',
+  T2: 'E',
+  T3: 'F'
+};
+
+export const normalizeShiftCode = (turno) => {
+  const key = String(turno ?? '').trim().toUpperCase();
+  return SHIFT_CODE_MAP[key] || key;
+};
+
 export const horasEsperadas = (turno) => {
-  if (turno === '1') return [6, 7, 8, 9, 10, 11, 12, 13];
-  if (turno === '2') return [14, 15, 16, 17, 18, 19, 20, 21, 22];
-  if (turno === '3') return [23, 0, 1, 2, 3, 4, 5];
+  const code = normalizeShiftCode(turno);
+  if (code === 'D') {
+    return [
+      '07:00 - 08:00',
+      '08:00 - 09:00',
+      '09:00 - 10:00',
+      '10:00 - 11:00',
+      '11:00 - 12:00',
+      '12:00 - 13:00',
+      '13:00 - 14:00',
+      '14:00 - 15:00',
+      '15:00 - 15:30'
+    ];
+  }
+  if (code === 'E') {
+    return [
+      '15:30 - 16:00',
+      '16:00 - 17:00',
+      '17:00 - 18:00',
+      '18:00 - 19:00',
+      '19:00 - 20:00',
+      '20:00 - 21:00',
+      '21:00 - 22:00',
+      '22:00 - 23:00',
+      '23:00 - 23:30'
+    ];
+  }
+  if (code === 'F') {
+    return [
+      '23:30 - 00:00',
+      '00:00 - 01:00',
+      '01:00 - 02:00',
+      '02:00 - 03:00',
+      '03:00 - 04:00',
+      '04:00 - 05:00',
+      '05:00 - 06:00',
+      '06:00 - 07:00'
+    ];
+  }
   return [];
 };
 
-export const esHoraTerminada = (fecha, horaFija, turno) => {
+export const esHoraTerminada = (fecha, horaSlotOrInt, turno) => {
   if (!fecha) return true;
 
-  const [year, month, day] = fecha.split('-');
+  const [year, month, day] = fecha.split('-').map(Number);
   const rowEnd = new Date(year, month - 1, day);
-  if (String(turno) === '3' && horaFija < 6) {
-    rowEnd.setDate(rowEnd.getDate() + 1);
-  }
+  const shiftCode = normalizeShiftCode(turno);
 
-  rowEnd.setHours(horaFija + 1, 0, 0, 0);
+  if (typeof horaSlotOrInt === 'string' && horaSlotOrInt.includes('-')) {
+    const [startPart, endPart] = horaSlotOrInt.split('-').map((s) => s.trim());
+    const [startHour = 0] = startPart.split(':').map(Number);
+    const [endHour = 0, endMin = 0] = endPart.split(':').map(Number);
+
+    // El día de producción inicia a las 07:00 AM; cualquier cierre <= 07:00 AM
+    // (o del turno F después de medianoche) corresponde al día calendario siguiente.
+    const crossesMidnight =
+      shiftCode === 'F' &&
+      (startHour < 7 || endHour < 7 || (endHour === 7 && endMin === 0));
+
+    if (crossesMidnight || startHour < 7 || (endHour === 0 && startHour >= 23)) {
+      rowEnd.setDate(rowEnd.getDate() + 1);
+    }
+
+    rowEnd.setHours(endHour, endMin, 0, 0);
+  } else {
+    const horaFija = Number(horaSlotOrInt) || 0;
+    if (shiftCode === 'F' && horaFija < 7) {
+      rowEnd.setDate(rowEnd.getDate() + 1);
+    }
+    rowEnd.setHours(horaFija + 1, 0, 0, 0);
+  }
 
   const now = new Date();
   return now >= rowEnd;

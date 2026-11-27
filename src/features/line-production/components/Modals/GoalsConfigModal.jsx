@@ -1,10 +1,10 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { BaseModal } from '@shared/ui';
-import { horasEsperadas } from '@shared/utils/shiftUtils';
+import { horasEsperadas, normalizeShiftCode } from '@shared/utils/shiftUtils';
 import { horaSlotFormatter } from '@shared/utils/dateUtils';
 import './LineModals.css';
 
-const GoalsConfigModal = ({ isOpen, onClose, onSave }) => {
+const GoalsConfigModal = ({ isOpen, onClose, onSave, porHora = [] }) => {
   const [selectionType, setSelectionType] = useState('custom');
   const [turno, setTurno] = useState('1');
   const [hora, setHora] = useState('');
@@ -12,8 +12,19 @@ const GoalsConfigModal = ({ isOpen, onClose, onSave }) => {
   const [confirmPhrase, setConfirmPhrase] = useState('');
 
   const hourOptions = useMemo(() => {
-    return horasEsperadas(turno).map((h) => horaSlotFormatter(h));
-  }, [turno]);
+    const turnoCodigo = normalizeShiftCode(turno);
+    if (Array.isArray(porHora) && porHora.length > 0) {
+      const fromBackend = porHora
+        .filter((item) => normalizeShiftCode(item?.Turno) === turnoCodigo)
+        .sort((a, b) => Number(a.Orden ?? 0) - Number(b.Orden ?? 0))
+        .map((item) => item.Hora_Slot || item.Hora)
+        .filter(Boolean);
+      if (fromBackend.length > 0) return fromBackend;
+    }
+    return horasEsperadas(turno).map((h) =>
+      typeof h === 'string' && h.includes('-') ? h : horaSlotFormatter(h)
+    );
+  }, [turno, porHora]);
 
   useEffect(() => {
     if (hourOptions.length > 0 && !hourOptions.includes(hora)) {

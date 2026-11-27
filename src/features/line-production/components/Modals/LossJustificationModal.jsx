@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { BaseModal } from '@shared/ui';
 import { lossCatalog } from '@shared/config/lossCatalog';
 import './LineModals.css';
@@ -11,6 +11,7 @@ const LossJustificationModal = ({
   currentSlot,
   initialData = [],
   perdidaCalculada = 0,
+  motivos = [],
   supervisor,
   lider
 }) => {
@@ -19,11 +20,22 @@ const LossJustificationModal = ({
   const [newLossMotivo, setNewLossMotivo] = useState('');
   const [newLossObs, setNewLossObs] = useState('');
 
+  // Evita que el polling en segundo plano reinicie la lista temporal mientras el modal está abierto
+  const wasOpenRef = useRef(false);
+  const openedSlotRef = useRef(null);
+
   useEffect(() => {
     if (isOpen) {
-      setTempLossList(initialData);
+      if (!wasOpenRef.current || openedSlotRef.current !== currentSlot) {
+        setTempLossList(initialData);
+        wasOpenRef.current = true;
+        openedSlotRef.current = currentSlot;
+      }
+    } else {
+      wasOpenRef.current = false;
+      openedSlotRef.current = null;
     }
-  }, [isOpen, initialData]);
+  }, [isOpen, currentSlot, initialData]);
 
   const totalJustificado = tempLossList.reduce(
     (sum, item) => sum + (parseInt(item.minutos, 10) || 0),
@@ -53,9 +65,18 @@ const LossJustificationModal = ({
       return;
     }
 
+    const selectedMotivoObj = Array.isArray(motivos)
+      ? motivos.find((m) => String(m.id) === String(newLossMotivo))
+      : null;
+
+    const motivoId = selectedMotivoObj
+      ? Number(selectedMotivoObj.id) || selectedMotivoObj.id
+      : newLossMotivo;
+
     const newItem = {
       minutos: min,
-      motivo: newLossMotivo,
+      idMotivo: motivoId,
+      motivo: motivoId,
       maquina: '',
       observacion: newLossObs
     };
@@ -91,6 +112,17 @@ const LossJustificationModal = ({
   const handleCancel = () => {
     setTempLossList([]);
     onClose();
+  };
+
+  const resolveMotivoDisplay = (item) => {
+    const key = item?.idMotivo ?? item?.motivo;
+    if (Array.isArray(motivos) && motivos.length > 0) {
+      const found = motivos.find(
+        (m) => String(m.id) === String(key) || String(m.code) === String(key)
+      );
+      if (found) return `${found.code} - ${found.desc}`;
+    }
+    return lossCatalog[key] ? `${key} - ${lossCatalog[key]}` : key;
   };
 
   return (
@@ -138,7 +170,7 @@ const LossJustificationModal = ({
             {tempLossList.map((item, idx) => (
               <tr key={item.IdDetalle ?? idx}>
                 <td style={{ fontWeight: 'bold', color: '#D32F2F' }}>{item.minutos} min</td>
-                <td>{item.motivo}</td>
+                <td>{resolveMotivoDisplay(item)}</td>
                 <td>{item.observacion}</td>
                 <td>
                   <button
@@ -184,11 +216,17 @@ const LossJustificationModal = ({
             <option value="" disabled>
               --Selecciona--
             </option>
-            {Object.entries(lossCatalog).map(([codigo, descripcion]) => (
-              <option key={codigo} value={codigo}>
-                {codigo} - {descripcion}
-              </option>
-            ))}
+            {Array.isArray(motivos) && motivos.length > 0
+              ? motivos.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.code} - {m.desc}
+                  </option>
+                ))
+              : Object.entries(lossCatalog).map(([codigo, descripcion]) => (
+                  <option key={codigo} value={codigo}>
+                    {codigo} - {descripcion}
+                  </option>
+                ))}
           </select>
         </div>
 

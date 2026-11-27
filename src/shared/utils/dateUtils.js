@@ -14,11 +14,13 @@ export const SHIFT_HOURS = {
 
 export const getCurrentShift = () => {
   const now = new Date();
-  const currentHour = now.getHours();
-  if (currentHour >= 6 && currentHour < 14) return '1';
-  if (currentHour >= 14 && currentHour < 23) return '2';
-  if (currentHour >= 23 || currentHour < 6) return '3';
-  return '0';
+  const totalMinutes = now.getHours() * 60 + now.getMinutes();
+  // Turno 1 (D): 07:00 (420m) a 15:29 (929m)
+  if (totalMinutes >= 420 && totalMinutes < 930) return '1';
+  // Turno 2 (E): 15:30 (930m) a 23:29 (1409m)
+  if (totalMinutes >= 930 && totalMinutes < 1410) return '2';
+  // Turno 3 (F): 23:30 (1410m) a 06:59 (419m)
+  return '3';
 };
 
 export const generateHourSlots = (shiftId) => {

@@ -3,7 +3,16 @@ import { Utensils } from 'lucide-react';
 import { StatusDonut } from '@shared/ui';
 import { getLossDescription } from '@shared/config/lossCatalog';
 
-const ProductionRow = ({ row, onOpenModal, isMealHour, customMeta, onSetMeal }) => {
+const ProductionRow = ({ row, motivos = [], onOpenModal, isMealHour, customMeta, onSetMeal }) => {
+  const resolveMotivoLabel = (motivoKey) => {
+    if (Array.isArray(motivos) && motivos.length > 0) {
+      const found = motivos.find(
+        (m) => String(m.code) === String(motivoKey) || String(m.id) === String(motivoKey)
+      );
+      if (found) return `${found.code} - ${found.desc}`;
+    }
+    return getLossDescription(motivoKey);
+  };
   const getRealColor = () => {
     const targetMeta = customMeta !== undefined ? Number(customMeta) : row.meta;
     if (row.real >= targetMeta && targetMeta > 0) return '#2e7d32';
@@ -52,6 +61,7 @@ const ProductionRow = ({ row, onOpenModal, isMealHour, customMeta, onSetMeal }) 
               ? row.perdidaNoJustificada
               : row.perdidaCalculada
           }
+          duracionMinutos={row.duracionMinutos || 60}
           finalizada={row.finalizada}
         />
       </td>
@@ -70,7 +80,7 @@ const ProductionRow = ({ row, onOpenModal, isMealHour, customMeta, onSetMeal }) 
           <div className="obs-list-wrapper">
             {row.detalles.map((detalle, idx) => (
               <div key={detalle.IdDetalle ?? idx} className="obs-detail-item">
-                <strong>{detalle.minutos}m:</strong> {getLossDescription(detalle.motivo)}
+                <strong>{detalle.minutos}m:</strong> {resolveMotivoLabel(detalle.motivo)}
                 <br />
                 <span style={{ color: '#64748b' }}>{detalle.observacion}</span>
               </div>

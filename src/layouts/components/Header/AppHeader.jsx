@@ -14,6 +14,7 @@ const AppHeader = ({
   activeTab,
   setActiveTab,
   focusedLineId,
+  onOpenManual,
   bannerText = 'LÍNEAS DE PRODUCCIÓN: Motores Reynosa S.A. de C.V.'
 }) => {
   const { selectedDate, setSelectedDate } = useProduction();
@@ -58,6 +59,18 @@ const AppHeader = ({
             )}
           </div>
         </div>
+
+        {onOpenManual && (
+          <button
+            type="button"
+            className="header-help-btn"
+            onClick={onOpenManual}
+            title="Manual de Uso"
+            aria-label="Manual de Uso"
+          >
+            ?
+          </button>
+        )}
 
         <NavigationMenu
           activeTab={activeTab}

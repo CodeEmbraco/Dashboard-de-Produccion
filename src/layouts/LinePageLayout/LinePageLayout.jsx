@@ -3,7 +3,7 @@ import AppHeader from '../components/Header/AppHeader';
 import AppFooter from '../components/Footer/AppFooter';
 import './LinePageLayout.css';
 
-const LinePageLayout = ({ lineTitle, currentLineId, children }) => {
+const LinePageLayout = ({ lineTitle, currentLineId, onOpenManual, children }) => {
   const bannerText = lineTitle
     ? `TABLA DE PRODUCTIVIDAD: ${lineTitle.toUpperCase()}`
     : 'LÍNEAS DE PRODUCCIÓN: Motores Reynosa S.A. de C.V.';
@@ -13,6 +13,7 @@ const LinePageLayout = ({ lineTitle, currentLineId, children }) => {
       <AppHeader
         activeTab="hourly"
         focusedLineId={currentLineId}
+        onOpenManual={onOpenManual}
         bannerText={bannerText}
       />
 

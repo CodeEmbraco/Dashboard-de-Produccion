@@ -28,7 +28,7 @@ const LineProductionView = ({ lineConfigKey: propLineKey }) => {
   const params = useParams();
   const rawLineKey = propLineKey || params.lineId || params.lineid || 'linea14';
 
-  const { selectedDate, selectedShift, setSelectedDate, setSelectedShift } = useProduction();
+  const { selectedDate, selectedShift, setSelectedShift } = useProduction();
   const lineConfig = useMemo(() => resolveLineConfig(rawLineKey), [rawLineKey]);
 
   const { config, setMealHour } = useLocalLineConfig(lineConfig?.id);
@@ -54,6 +54,7 @@ const LineProductionView = ({ lineConfigKey: propLineKey }) => {
 
   const {
     tableItems,
+    porHora,
     totalDia,
     metaDiaDB,
     eficienciaDia,
@@ -73,7 +74,6 @@ const LineProductionView = ({ lineConfigKey: propLineKey }) => {
     lineConfig?.id,
     selectedDate,
     selectedShift,
-    lineConfig?.defaultMeta,
     apiConfig
   );
 
@@ -144,6 +144,7 @@ const LineProductionView = ({ lineConfigKey: propLineKey }) => {
     <LinePageLayout
       lineTitle={dynamicConfig.name || lineConfig?.name}
       currentLineId={lineConfig?.id}
+      onOpenManual={() => setIsManualOpen(true)}
     >
       {loading && (
         <StatusToast
@@ -174,28 +175,30 @@ const LineProductionView = ({ lineConfigKey: propLineKey }) => {
 
       {isAdmin && <AdminTimer onExpire={handleExpire} />}
 
-      <div className="top-panel-container">
-        <LineControlPanel
-          selectedDate={selectedDate}
-          onDateChange={setSelectedDate}
-          selectedShift={selectedShift}
-          onShiftChange={setSelectedShift}
-          supervisor={supervisor}
-          onSupervisorChange={setSupervisor}
-          supervisors={dynamicConfig.supervisors}
-          lider={lider}
-          onLiderChange={setLider}
-          leaders={dynamicConfig.leaders}
-          currentLineId={lineConfig.id}
-        />
+      {/* Módulo 1: Barra de control horizontal */}
+      <LineControlPanel
+        selectedShift={selectedShift}
+        onShiftChange={setSelectedShift}
+        supervisor={supervisor}
+        onSupervisorChange={setSupervisor}
+        supervisors={dynamicConfig.supervisors}
+        lider={lider}
+        onLiderChange={setLider}
+        leaders={dynamicConfig.leaders}
+        currentLineId={lineConfig.id}
+      />
 
-        <ShiftGaugesWidget
-          percent={eficienciaTurno}
-          goal={metaTurnoDB}
-          real={totalTurno}
-        />
+      {/* Módulos 2 y 3: Indicadores de Turno y Acumulado Diario separados en tarjetas */}
+      <div className="line-indicators-grid">
+        <div className="line-module-card gauges-module-card">
+          <ShiftGaugesWidget
+            percent={eficienciaTurno}
+            goal={metaTurnoDB}
+            real={totalTurno}
+          />
+        </div>
 
-        <div className="delta-and-manual-col">
+        <div className="line-module-card delta-module-card">
           <DailyDeltaCard
             total={totalDia}
             accGoal={metaDiaDB}
@@ -206,41 +209,38 @@ const LineProductionView = ({ lineConfigKey: propLineKey }) => {
             isAdmin={isAdmin}
             onAccessDenied={showWarning}
           />
-          <button
-            type="button"
-            onClick={() => setIsManualOpen(true)}
-            className="btn-manual"
-          >
-            Manual de Uso
-          </button>
         </div>
       </div>
 
-      <ProductionTable
-        items={tableItems}
-        onOpenModal={(slot) => {
-          setCurrentLossSlot(slot);
-          setIsLossModalOpen(true);
-        }}
-        caption="INFORMACIÓN DE PRODUCCIÓN"
-        localConfig={config}
-        onSetMeal={setMealHour}
-      />
+      {/* Módulo 4: Tabla Horaria y Controles Administrativos */}
+      <div className="line-module-card table-module-card">
+        <ProductionTable
+          items={tableItems}
+          motivos={dynamicConfig.motivos}
+          onOpenModal={(slot) => {
+            setCurrentLossSlot(slot);
+            setIsLossModalOpen(true);
+          }}
+          caption="INFORMACIÓN DE PRODUCCIÓN"
+          localConfig={config}
+          onSetMeal={setMealHour}
+        />
 
-      <div className="div-btn-guardar">
-        <AdminAccessButton isAdmin={isAdmin} onUnlock={handleUnlock} />
-        <button
-          type="button"
-          className="btn-cambiar-meta"
-          onClick={() =>
-            isAdmin
-              ? setIsGoalsModalOpen(true)
-              : showWarning('Acceso Restringido: Desbloquee con el escudo.')
-          }
-          style={{ opacity: isAdmin ? 1 : 0.6 }}
-        >
-          Ajustar Meta
-        </button>
+        <div className="div-btn-guardar">
+          <AdminAccessButton isAdmin={isAdmin} onUnlock={handleUnlock} />
+          <button
+            type="button"
+            className="btn-cambiar-meta"
+            onClick={() =>
+              isAdmin
+                ? setIsGoalsModalOpen(true)
+                : showWarning('Acceso Restringido: Desbloquee con el escudo.')
+            }
+            style={{ opacity: isAdmin ? 1 : 0.6 }}
+          >
+            Ajustar Meta
+          </button>
+        </div>
       </div>
 
       <UserManualModal
@@ -256,6 +256,7 @@ const LineProductionView = ({ lineConfigKey: propLineKey }) => {
         currentSlot={currentLossSlot}
         initialData={activeRow?.detalles || []}
         perdidaCalculada={activeRow?.perdidaCalculada || 0}
+        motivos={dynamicConfig.motivos}
         supervisor={supervisor}
         lider={lider}
       />
@@ -264,6 +265,7 @@ const LineProductionView = ({ lineConfigKey: propLineKey }) => {
         isOpen={isGoalsModalOpen}
         onClose={() => setIsGoalsModalOpen(false)}
         onSave={handleSaveGoals}
+        porHora={porHora}
       />
     </LinePageLayout>
   );

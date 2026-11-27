@@ -1,34 +1,37 @@
-.top-panel-container {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  width: 96%;
-  margin: 16px auto;
-  flex-wrap: wrap;
-  gap: 20px;
+.line-indicators-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: stretch;
+  width: 100%;
 }
 
-.delta-and-manual-col {
+.line-module-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  padding: 18px 24px;
+}
+
+.gauges-module-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delta-module-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+}
+
+.table-module-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-}
-
-.btn-manual {
-  background-color: #ffffff;
-  color: #ea5a00;
-  padding: 10px;
-  cursor: pointer;
-  border-radius: 12px;
-  border: 2px solid #ea5a00;
-  font-weight: 800;
-  font-size: 1rem;
-  transition: all 0.25s ease;
-}
-
-.btn-manual:hover {
-  background-color: #ea5a00;
-  color: #ffffff;
+  gap: 12px;
+  padding: 20px 24px;
 }
 
 .div-btn-guardar {
@@ -36,7 +39,7 @@
   justify-content: center;
   align-items: center;
   gap: 16px;
-  margin: 10px 0 36px 0;
+  margin: 6px 0 4px 0;
   position: relative;
   padding: 0 60px;
 }
@@ -57,4 +60,10 @@
 .btn-cambiar-meta:hover {
   background-color: #1565c0;
   transform: translateY(-1px);
+}
+
+@media (max-width: 1100px) {
+  .line-indicators-grid {
+    grid-template-columns: 1fr;
+  }
 }

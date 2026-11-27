@@ -1,13 +1,19 @@
 import React from 'react';
 import './StatusDonut.css';
 
-const StatusDonut = ({ justificada = 0, noJustificada = 0, finalizada = true }) => {
-  const just = Math.min(Number(justificada) || 0, 60);
-  const noJust = Math.min(Number(noJustificada) || 0, 60);
+const StatusDonut = ({
+  justificada = 0,
+  noJustificada = 0,
+  duracionMinutos = 60,
+  finalizada = true
+}) => {
+  const maxMins = Number(duracionMinutos) > 0 ? Number(duracionMinutos) : 60;
+  const just = Math.min(Number(justificada) || 0, maxMins);
+  const noJust = Math.min(Number(noJustificada) || 0, maxMins);
   const total = just + noJust;
 
-  const porcNoJustificada = (noJust / 60) * 100;
-  const porcJustificada = (just / 60) * 100;
+  const porcNoJustificada = (noJust / maxMins) * 100;
+  const porcJustificada = (just / maxMins) * 100;
 
   const colorNoJustificada = '#ef5350';
   const colorJustificada = '#42a5f5';

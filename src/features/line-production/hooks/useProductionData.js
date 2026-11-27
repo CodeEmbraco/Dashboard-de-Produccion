@@ -2,9 +2,10 @@ import { useState, useEffect, useCallback } from 'react';
 import { getFormattedDate } from '@shared/utils/dateUtils';
 import { construirEsqueletoTabla } from '../utils/tableBuilder';
 
-export const useProductionData = (linea, fecha, turno, metaPorHora, apiFunctions) => {
+export const useProductionData = (linea, fecha, turno, apiFunctions) => {
   const [data, setData] = useState({
     tableItems: [],
+    porHora: [],
     totalDia: 0,
     metaDiaDB: 0,
     eficienciaDia: 0,
@@ -85,6 +86,7 @@ export const useProductionData = (linea, fecha, turno, metaPorHora, apiFunctions
       setData((prev) => ({
         ...prev,
         tableItems,
+        porHora,
         totalDia: totalDia.produccion ?? 0,
         metaDiaDB: totalDia.metaEfectiva ?? totalDia.meta ?? 0,
         eficienciaDia: totalDia.eficiencia ?? 0,

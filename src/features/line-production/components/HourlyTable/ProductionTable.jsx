@@ -4,6 +4,7 @@ import './HourlyTable.css';
 
 const ProductionTable = ({
   items = [],
+  motivos = [],
   onOpenModal,
   caption = 'INFORMACIÓN DE PRODUCCIÓN',
   localConfig = {},
@@ -35,6 +36,7 @@ const ProductionTable = ({
               <ProductionRow
                 key={row.hora}
                 row={row}
+                motivos={motivos}
                 onOpenModal={onOpenModal}
                 isMealHour={localConfig?.mealHour === row.hora}
                 onSetMeal={onSetMeal}
