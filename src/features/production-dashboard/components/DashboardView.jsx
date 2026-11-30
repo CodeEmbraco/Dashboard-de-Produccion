@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useProduction } from '@shared/components/ProductionProvider/ProductionContext';
+import { useLinesCatalog } from '@shared/hooks/useLinesCatalog';
 import { getFormattedDate } from '@shared/utils/dateUtils';
 import { LoadingScreen } from '@shared/ui';
 import { MainLayout } from '@layouts';
@@ -38,6 +39,8 @@ const DashboardView = () => {
 
   const focusedLineId = linesData[currentIndex]?.lineId || linesData[currentIndex]?.id || null;
 
+  const { lines: catalogLines } = useLinesCatalog();
+
   const { dashboardData, hourlyData, loading } = useDashboardData(
     currentDateValue,
     focusedLineId,
@@ -46,9 +49,9 @@ const DashboardView = () => {
 
   useEffect(() => {
     if (dashboardData && Array.isArray(dashboardData) && dashboardData.length > 0) {
-      setLinesData(adaptDashboardData(dashboardData));
+      setLinesData(adaptDashboardData(dashboardData, catalogLines));
     }
-  }, [dashboardData]);
+  }, [dashboardData, catalogLines]);
 
   useEffect(() => {
     if (linesData.length > 0 && currentIndex >= linesData.length) {

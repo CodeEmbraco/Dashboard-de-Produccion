@@ -1,22 +1,14 @@
-import { linesCatalog, resolveLineConfig } from '@shared/config/lineConfig';
-import placeholderImg from '@assets/placeholder.png';
+import { normalizeLineImageUrl, resolveLineFromCatalog } from '@shared/config/lineConfig';
+import placeholderImg from '/images/placeholder.png';
 
 /**
- * Busca la imagen correspondiente en el catálogo de líneas de Reynosa basándose en lineId o nombre.
+ * Busca la imagen correspondiente en el catálogo dinámico de líneas basándose en lineId o nombre.
  */
-export const getLineImage = (lineId, nombre) => {
+export const getLineImage = (lineId, nombre, linesCatalog = []) => {
   if (!lineId && !nombre) return placeholderImg;
 
-  const resolved = resolveLineConfig(lineId || nombre);
+  const resolved = resolveLineFromCatalog(lineId || nombre, linesCatalog);
   if (resolved?.imgURL) return resolved.imgURL;
-
-  const reynosaCatalog = linesCatalog?.Reynosa || {};
-  const rawId = String(lineId || '').toLowerCase().trim().replace(/[^a-z0-9]/g, '');
-  const normalizedLineId = rawId.replace(/^linea/, 'line');
-
-  if (reynosaCatalog[normalizedLineId]?.imgURL) {
-    return reynosaCatalog[normalizedLineId].imgURL;
-  }
 
   return placeholderImg;
 };
@@ -54,7 +46,7 @@ export const defaultLine = {
   hourlyProduction: null
 };
 
-export const adaptLineData = (item, index = 0) => {
+export const adaptLineData = (item, index = 0, linesCatalog = []) => {
   if (!item) return defaultLine;
 
   const lineId = item.LineId ?? item.lineId ?? item.id ?? String(index + 1);
@@ -177,7 +169,11 @@ export const adaptLineData = (item, index = 0) => {
           ? Number(((total / meta) * 100).toFixed(2))
           : 0;
 
-  const img = item.image ?? item.iconImg ?? getLineImage(lineId, title);
+  const img =
+    normalizeLineImageUrl(item.ImageUrl ?? item.imageUrl) ??
+    item.image ??
+    item.iconImg ??
+    getLineImage(lineId, title, linesCatalog);
 
   const turno1Data = {
     nombre: 'Turno 1',
@@ -260,9 +256,9 @@ export const adaptLineData = (item, index = 0) => {
   };
 };
 
-export const adaptDashboardData = (dashboardData) => {
+export const adaptDashboardData = (dashboardData, linesCatalog = []) => {
   if (!Array.isArray(dashboardData) || dashboardData.length === 0) {
     return [];
   }
-  return dashboardData.map((item, index) => adaptLineData(item, index));
+  return dashboardData.map((item, index) => adaptLineData(item, index, linesCatalog));
 };

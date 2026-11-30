@@ -3,7 +3,8 @@ import { useParams } from 'react-router-dom';
 
 import { useProduction } from '@shared/components/ProductionProvider/ProductionContext';
 import { useAdmin } from '@shared/hooks/useAdmin';
-import { resolveLineConfig } from '@shared/config/lineConfig';
+import { useLinesCatalog } from '@shared/hooks/useLinesCatalog';
+import { resolveLineFromCatalog } from '@shared/config/lineConfig';
 import { LoadingScreen, StatusToast } from '@shared/ui';
 import AdminAccessButton from '@shared/components/AdminGuard/AdminAccessButton';
 import AdminTimer from '@shared/components/AdminGuard/AdminTimer';
@@ -26,10 +27,15 @@ import './LineProductionView.css';
 
 const LineProductionView = ({ lineConfigKey: propLineKey }) => {
   const params = useParams();
-  const rawLineKey = propLineKey || params.lineId || params.lineid || 'linea14';
+  const { lines: catalogLines } = useLinesCatalog();
+  const rawLineKey =
+    propLineKey || params.lineId || params.lineid || catalogLines[0]?.id || 'linea14';
 
   const { selectedDate, selectedShift, setSelectedShift } = useProduction();
-  const lineConfig = useMemo(() => resolveLineConfig(rawLineKey), [rawLineKey]);
+  const lineConfig = useMemo(
+    () => resolveLineFromCatalog(rawLineKey, catalogLines),
+    [rawLineKey, catalogLines]
+  );
 
   const { config, setMealHour } = useLocalLineConfig(lineConfig?.id);
   const dynamicConfig = useLineMetadata(lineConfig?.id, lineConfig?.name);
