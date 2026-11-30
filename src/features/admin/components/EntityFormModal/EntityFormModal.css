@@ -1,0 +1,238 @@
+.entity-form-subtitle {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: -10px;
+  margin-bottom: 14px;
+}
+
+.entity-form-subtitle code {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.entity-form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.82rem;
+  text-align: left;
+  margin-bottom: 14px;
+  line-height: 1.35;
+}
+
+.entity-form-error svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.entity-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  text-align: left;
+}
+
+.entity-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.entity-form-group label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.entity-required {
+  color: #dc2626;
+  margin-left: 3px;
+}
+
+.entity-form-group input,
+.entity-form-group select,
+.entity-form-group textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 0.88rem;
+  color: #0f172a;
+  background-color: #ffffff;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.entity-form-group input:focus,
+.entity-form-group select:focus,
+.entity-form-group textarea:focus {
+  outline: none;
+  border-color: #008040;
+  box-shadow: 0 0 0 3px rgba(0, 128, 64, 0.14);
+}
+
+.entity-form-group input:disabled,
+.entity-form-group select:disabled,
+.entity-form-group textarea:disabled {
+  background-color: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.entity-form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  background-color: #f8fafc;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.entity-form-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: #008040;
+  cursor: pointer;
+}
+
+.entity-multiselect-box {
+  max-height: 150px;
+  overflow-y: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 8px 10px;
+  background-color: #f8fafc;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 6px 10px;
+}
+
+.entity-multiselect-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.entity-multiselect-item input {
+  width: 15px;
+  height: 15px;
+  accent-color: #008040;
+  flex-shrink: 0;
+}
+
+.entity-multiselect-empty {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  grid-column: 1 / -1;
+}
+
+.entity-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.entity-btn-cancel {
+  padding: 9px 16px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #475569;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.entity-btn-cancel:hover:not(:disabled) {
+  background-color: #f1f5f9;
+}
+
+.entity-btn-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 7px;
+  border: none;
+  background-color: #008040;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.entity-btn-save:hover:not(:disabled) {
+  background-color: #006633;
+}
+
+.entity-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 7px;
+  border: none;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.entity-btn-danger:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+.entity-btn-cancel:disabled,
+.entity-btn-save:disabled,
+.entity-btn-danger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.delete-confirm-box {
+  background-color: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 0.86rem;
+  color: #9a3412;
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+
+.delete-confirm-target {
+  display: block;
+  margin-top: 6px;
+  font-weight: 700;
+  color: #0f172a;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px 10px;
+}

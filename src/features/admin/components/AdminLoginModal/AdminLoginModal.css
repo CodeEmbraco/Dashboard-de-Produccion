@@ -1,0 +1,169 @@
+.db-admin-login-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: #f1f5f9;
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.db-admin-login-desc {
+  font-size: 0.84rem;
+  color: #64748b;
+  margin-bottom: 16px;
+  line-height: 1.45;
+}
+
+.db-admin-login-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.82rem;
+  text-align: left;
+  margin-bottom: 14px;
+  line-height: 1.35;
+}
+
+.db-admin-login-error svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.db-admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 16px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.db-admin-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.db-admin-login-field label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.db-admin-login-field input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  color: #0f172a;
+  background-color: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.db-admin-login-field input:focus {
+  outline: none;
+  border-color: #008040;
+  box-shadow: 0 0 0 3px rgba(0, 128, 64, 0.14);
+}
+
+.db-admin-password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.db-admin-password-wrapper input {
+  padding-right: 36px;
+}
+
+.db-admin-password-toggle {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.db-admin-password-toggle:hover {
+  color: #0f172a;
+}
+
+.db-admin-login-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.db-admin-btn-cancel {
+  padding: 9px 16px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #475569;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.db-admin-btn-cancel:hover:not(:disabled) {
+  background-color: #f1f5f9;
+}
+
+.db-admin-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 7px;
+  border: none;
+  background-color: #0f172a;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.db-admin-btn-submit:hover:not(:disabled) {
+  background-color: #008040;
+}
+
+.db-admin-btn-cancel:disabled,
+.db-admin-btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.db-admin-spin {
+  animation: dbAdminSpin 0.8s linear infinite;
+}
+
+@keyframes dbAdminSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
