@@ -1,13 +1,13 @@
 .kpi-mini-card {
   background: white;
-  border-radius: 18px;
-  padding: 16px 20px;
+  border-radius: var(--card-radius, 18px);
+  padding: clamp(10px, 1vw, 18px) clamp(14px, 1.2vw, 22px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   border-bottom: 6px solid transparent;
-  min-height: 175px;
+  min-height: clamp(138px, 16vh, 220px);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -17,12 +17,12 @@
 }
 
 .kpi-mini-header {
-  font-size: 0.95rem;
+  font-size: clamp(0.95rem, 0.82rem + 0.35vw, 1.38rem);
   font-weight: 800;
   color: #0f172a;
   text-align: center;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: clamp(6px, 0.8vh, 12px);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -31,8 +31,8 @@
 
 .kpi-mini-body {
   display: grid;
-  grid-template-columns: 80px 1fr 105px;
-  gap: 12px;
+  grid-template-columns: clamp(58px, 4.5vw, 96px) minmax(0, 1fr) clamp(105px, 7.5vw, 150px);
+  gap: clamp(8px, 0.8vw, 14px);
   align-items: center;
 }
 
@@ -44,35 +44,35 @@
 
 .kpi-mini-img {
   width: 100%;
-  height: 72px;
+  height: clamp(54px, 6.5vh, 88px);
   object-fit: contain;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
 }
 
 .kpi-mini-vals .main-val {
-  font-size: 1.7rem;
+  font-size: clamp(1.55rem, 1.2rem + 0.85vw, 2.5rem);
   font-weight: 900;
   line-height: 1;
 }
 
 .kpi-mini-vals .meta-val {
-  font-size: 0.98rem;
-  color: #94a3b8;
-  font-weight: 600;
+  font-size: clamp(0.95rem, 0.82rem + 0.35vw, 1.4rem);
+  color: #64748b;
+  font-weight: 700;
 }
 
 .kpi-mini-vals .rate-lbl {
-  font-size: 0.72rem;
-  color: #64748b;
+  font-size: clamp(0.76rem, 0.66rem + 0.22vw, 1.05rem);
+  color: #475569;
   font-weight: 700;
-  margin-top: 5px;
+  margin-top: 4px;
 }
 
 .kpi-mini-bars {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 0.78rem;
+  gap: clamp(4px, 0.45vh, 7px);
+  font-size: clamp(0.78rem, 0.68rem + 0.22vw, 1.08rem);
   font-weight: 800;
 }
 
@@ -84,18 +84,20 @@
 
 .bar-lbl {
   color: #334155;
-  width: 22px;
+  min-width: 2.2ch;
 }
 
 .bar-val {
   color: #0f172a;
-  width: 32px;
+  min-width: 3.4ch;
+  width: auto;
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .mini-bar-track {
   flex: 1;
-  height: 6px;
+  height: clamp(6px, 0.55vh, 9px);
   background: #e2e8f0;
   border-radius: 3px;
   overflow: hidden;
@@ -107,14 +109,14 @@
 }
 
 .kpi-mini-footer {
-  margin-top: 12px;
+  margin-top: clamp(8px, 0.8vh, 14px);
   background: #0f172a;
   color: white;
   border-radius: 9px;
-  font-size: 0.82rem;
+  font-size: clamp(0.84rem, 0.72rem + 0.28vw, 1.18rem);
   font-weight: 800;
   text-align: center;
-  padding: 6px 0;
+  padding: clamp(5px, 0.5vh, 8px) 0;
   letter-spacing: 0.5px;
 }
 

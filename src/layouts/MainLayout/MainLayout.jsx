@@ -23,7 +23,11 @@ const MainLayout = ({
   children
 }) => {
   return (
-    <div className="dashboard-container">
+    <div
+      className={`dashboard-container ${
+        activeTab === 'dashboard' ? 'dashboard-tv-mode' : ''
+      }`}
+    >
       <AppHeader
         currentDateValue={currentDateValue}
         todayFormatted={todayFormatted}

@@ -1,30 +1,28 @@
 .line-control-panel {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(200px, 18vw, 280px), 1fr));
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px;
+  gap: clamp(8px, 1vw, 18px);
   width: 100%;
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   border-left: 5px solid #008040;
-  border-radius: 16px;
+  border-radius: var(--card-radius, 16px);
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-  padding: 14px 22px;
+  padding: clamp(7px, 0.65vh, 12px) clamp(14px, 1.4vw, 24px);
+  flex-shrink: 0;
 }
 
 .control-field {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex: 1;
-  min-width: 230px;
+  gap: clamp(8px, 0.8vw, 12px);
+  min-width: 0;
 }
 
 .control-label {
   font-weight: 800;
-  font-size: 0.88rem;
+  font-size: clamp(0.88rem, 0.76rem + 0.3vw, 1.25rem);
   color: #334155;
   white-space: nowrap;
   text-transform: uppercase;
@@ -33,16 +31,25 @@
 
 .line-control-panel select {
   flex: 1;
-  padding: 8px 12px;
+  min-width: 0;
+  padding: clamp(8px, 0.65vw, 12px) clamp(10px, 0.9vw, 14px);
   border-radius: 8px;
   border: 1.5px solid #006633;
   background-color: #008040;
   color: #ffffff;
-  font-size: 0.9rem;
+  font-size: clamp(0.92rem, 0.8rem + 0.32vw, 1.3rem);
   font-weight: 700;
   outline: none;
   cursor: pointer;
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (max-width: 600px) {
+  .control-field {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
 }
 
 .line-control-panel select:hover,

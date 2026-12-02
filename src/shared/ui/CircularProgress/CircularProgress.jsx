@@ -11,7 +11,7 @@ const CircularProgress = ({ percentage, color = '#008040' }) => {
 
   return (
     <div className="circular-progress-wrapper">
-      <svg width="48" height="48" viewBox="0 0 48 48">
+      <svg className="circular-progress-svg" viewBox="0 0 48 48">
         <circle
           cx="24"
           cy="24"

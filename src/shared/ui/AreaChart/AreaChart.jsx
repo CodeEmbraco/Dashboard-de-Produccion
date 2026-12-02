@@ -103,11 +103,11 @@ const AreaChart = ({
             </linearGradient>
           </defs>
 
-          <line x1="0" y1="10" x2="300" y2="10" stroke="#f1f5f9" strokeWidth="1" />
-          <line x1="0" y1="35" x2="300" y2="35" stroke="#f1f5f9" strokeWidth="1" />
-          <line x1="0" y1="60" x2="300" y2="60" stroke="#f1f5f9" strokeWidth="1" />
-          <line x1="0" y1="85" x2="300" y2="85" stroke="#f1f5f9" strokeWidth="1" />
-          <line x1="0" y1="110" x2="300" y2="110" stroke="#e2e8f0" strokeWidth="1" />
+          <line x1="0" y1="10" x2="300" y2="10" stroke="#f1f5f9" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <line x1="0" y1="35" x2="300" y2="35" stroke="#f1f5f9" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <line x1="0" y1="60" x2="300" y2="60" stroke="#f1f5f9" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <line x1="0" y1="85" x2="300" y2="85" stroke="#f1f5f9" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <line x1="0" y1="110" x2="300" y2="110" stroke="#e2e8f0" strokeWidth="1" vectorEffect="non-scaling-stroke" />
 
           <polygon
             points={polygonPoints}
@@ -121,6 +121,7 @@ const AreaChart = ({
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
             points={polylinePoints}
             style={{ transition: 'all 0.4s ease-out' }}
           />

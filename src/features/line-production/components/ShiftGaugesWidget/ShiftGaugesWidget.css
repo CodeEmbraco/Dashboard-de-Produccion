@@ -2,7 +2,7 @@
   display: flex;
   justify-content: space-around;
   align-items: center;
-  gap: 28px;
+  gap: clamp(10px, 1.4vw, 28px);
   width: 100%;
   flex-wrap: wrap;
 }
@@ -12,12 +12,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  overflow: visible;
+  position: relative;
+  z-index: 2;
 }
 
 .shift-mascot-img {
-  height: 210px;
+  height: clamp(78px, 10vh, 145px);
   width: auto;
   object-fit: contain;
+  transform: scale(1.7);
+  transform-origin: center;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15));
   transition: transform 0.3s ease;
 }

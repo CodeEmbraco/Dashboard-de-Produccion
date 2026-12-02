@@ -1,12 +1,13 @@
 .discreet-notification {
   position: fixed;
-  top: 20px;
-  right: 20px;
+  top: clamp(12px, 1.5vh, 24px);
+  right: clamp(12px, 1.5vw, 24px);
   z-index: 9999;
-  padding: 12px 20px;
+  max-width: min(420px, calc(100vw - 24px));
+  padding: clamp(10px, 0.9vw, 14px) clamp(14px, 1.2vw, 22px);
   border-radius: 8px;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm, 0.9rem);
   box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
   display: flex;
   align-items: center;

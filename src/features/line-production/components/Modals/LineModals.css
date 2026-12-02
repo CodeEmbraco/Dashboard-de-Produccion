@@ -1,6 +1,8 @@
 .loss-summary-banner {
   display: flex;
   justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 10px;
   background-color: #f8fafc;
   padding: 12px;
   border-radius: 8px;
@@ -212,4 +214,26 @@
   background-color: #008040;
   width: 22px;
   border-radius: 5px;
+}
+
+@media (max-width: 640px) {
+  .add-loss-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .add-loss-form .form-group input,
+  .add-loss-form .form-group select {
+    width: 100% !important;
+  }
+
+  .manual-carousel-grid {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 8px;
+  }
+
+  .manual-step-card {
+    padding: 16px;
+    font-size: 0.92rem;
+  }
 }

@@ -2,8 +2,9 @@
   width: 100%;
   overflow: hidden;
   position: relative;
-  padding: 20px 0;
+  padding: clamp(6px, 1vh, 18px) 0;
   background: transparent;
+  flex-shrink: 0;
 }
 
 .ticker-wrapper:hover .ticker-track {
@@ -12,13 +13,13 @@
 
 .ticker-track {
   display: flex;
-  gap: 24px;
+  gap: clamp(14px, 1.4vw, 28px);
   width: max-content;
   animation: scrollLeft 40s linear infinite;
 }
 
 .ticker-card-item {
-  width: 440px;
+  width: clamp(310px, 24vw, 560px);
   flex-shrink: 0;
 }
 

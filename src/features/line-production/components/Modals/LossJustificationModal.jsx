@@ -130,7 +130,7 @@ const LossJustificationModal = ({
       isOpen={isOpen}
       onClose={handleCancel}
       title={`Registro de Eventos: ${currentSlot || ''}`}
-      minWidth="650px"
+      width="min(680px, 95vw)"
     >
       <div className="loss-summary-banner">
         <div className="loss-summary-item">
@@ -156,7 +156,7 @@ const LossJustificationModal = ({
         </div>
       </div>
 
-      <div style={{ maxHeight: '200px', overflowY: 'auto' }}>
+      <div style={{ maxHeight: '220px', overflowY: 'auto', overflowX: 'auto' }}>
         <table className="loss-list-table">
           <thead>
             <tr>

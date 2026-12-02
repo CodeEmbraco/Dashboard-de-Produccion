@@ -141,7 +141,7 @@ const DashboardView = () => {
           onTogglePause={() => setIsPaused((prev) => !prev)}
         />
       ) : (
-        <main style={{ flex: 1, width: '100%' }}>
+        <main style={{ flex: 1, width: '100%', minWidth: 0 }}>
           <ConsolidatedReportView linesList={linesData} />
         </main>
       )}

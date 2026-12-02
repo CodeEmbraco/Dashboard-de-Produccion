@@ -1,4 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Escala fluida de espaciados */
+  --page-pad-x: clamp(13px, 1.5vw, 32px);
+  --page-pad-y: clamp(8px, 1vh, 18px);
+  --layout-gap: clamp(10px, 1.1vw, 22px);
+  --card-radius: clamp(10px, 0.9vw, 18px);
+
+  /* Ancho fluido de sidebars en pantallas horizontales */
+  --sidebar-width: clamp(250px, 19vw, 400px);
+
+  /* Escala tipográfica pensada para TVs elevadas en planta */
+  --fs-xs: clamp(0.75rem, 0.65rem + 0.25vw, 1.05rem);
+  --fs-sm: clamp(0.84rem, 0.72rem + 0.3vw, 1.2rem);
+  --fs-base: clamp(0.94rem, 0.8rem + 0.35vw, 1.35rem);
+  --fs-md: clamp(1.08rem, 0.9rem + 0.45vw, 1.6rem);
+  --fs-lg: clamp(1.25rem, 1rem + 0.6vw, 2rem);
+  --fs-xl: clamp(1.85rem, 1.3rem + 1.2vw, 3.2rem);
+  --fs-kpi: clamp(2.4rem, 1.6rem + 1.9vw, 4.6rem);
+}
 
 * {
   margin: 0;
@@ -7,10 +27,30 @@
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-html, body, #root {
+html {
+  font-size: 16px;
+}
+
+/* Escalado base para pantallas 2K / 4K montadas en altura */
+@media (min-width: 2200px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 3000px) {
+  html {
+    font-size: 22px;
+  }
+}
+
+html,
+body,
+#root {
   width: 100%;
-  height: 100%;
+  min-height: 100dvh;
   background-color: #eef2f5;
   color: #1e293b;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }

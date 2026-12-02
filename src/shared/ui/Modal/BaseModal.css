@@ -1,9 +1,7 @@
 .ui-modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
+  padding: clamp(12px, 2vw, 24px);
   background-color: rgba(15, 23, 42, 0.65);
   backdrop-filter: blur(4px);
   display: flex;
@@ -14,13 +12,13 @@
 
 .ui-modal-content {
   background-color: #ffffff;
-  padding: 28px 30px;
+  padding: clamp(18px, 2vw, 30px) clamp(16px, 2.2vw, 32px);
   border-radius: 14px;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
   text-align: center;
   position: relative;
   max-width: 95vw;
-  max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
   animation: uiModalFadeIn 0.2s ease-out;
 }
@@ -31,11 +29,12 @@
   justify-content: center;
   position: relative;
   margin-bottom: 18px;
+  padding: 0 28px;
 }
 
 .ui-modal-title {
   color: #1e293b;
-  font-size: 1.25rem;
+  font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.45rem);
   font-weight: 800;
   margin: 0;
 }

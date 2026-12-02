@@ -3,15 +3,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 230px;
+  width: clamp(120px, 10vw, 210px);
   position: relative;
 }
 
 .ui-gauge-label {
-  font-size: 1.25rem;
+  font-size: clamp(0.9rem, 0.78rem + 0.3vw, 1.35rem);
   font-weight: 800;
   color: #1e293b;
-  margin-bottom: 2px;
+  margin-bottom: 0;
   letter-spacing: 0.5px;
 }
 
@@ -25,14 +25,16 @@
 }
 
 .ui-gauge-svg {
-  width: 210px;
-  height: 115px;
+  width: clamp(112px, 9.2vw, 195px);
+  height: auto;
+  aspect-ratio: 200 / 110;
   overflow: visible;
 }
 
 .ui-gauge-value {
-  font-size: 1.95rem;
-  font-weight: 800;
-  margin-top: -6px;
+  font-size: clamp(1.35rem, 1.05rem + 0.75vw, 2.25rem);
+  font-weight: 900;
+  margin-top: -8px;
   color: #1e293b;
+  line-height: 1.05;
 }
