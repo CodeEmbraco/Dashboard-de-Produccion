@@ -39,14 +39,19 @@ const PlantSummarySidebar = ({
           </div>
 
           <CircularProgress
-            percentage={metaPlanta ? (totalPlanta / metaPlanta) * 100 : 0}
+            percentage={
+              metaPlanta > 0
+                ? Math.min(100, (totalPlanta / metaPlanta) * 100)
+                : 0
+            }
             color="#008040"
           />
         </div>
 
         {linesData.map((item, idx) => {
           const targetItemMeta = getTargetMeta(item);
-          const pct = targetItemMeta > 0 ? (item.total / targetItemMeta) * 100 : item.eficiencia;
+          const rawPct = targetItemMeta > 0 ? (item.total / targetItemMeta) * 100 : item.eficiencia;
+          const pct = Math.min(100, Number(rawPct) || 0);
           const isSelected = idx === currentIndex;
           const statusColor = getStatusColor(item.total, targetItemMeta);
           const colorHex =

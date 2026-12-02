@@ -1,8 +1,24 @@
 import httpClient from '@shared/api/httpClient';
+import { isDemoModeEnabled } from '@shared/demo/demoModeStore';
+import {
+  buildFallbackDailyProduction,
+  mergeRealDailyProductionWithDemo
+} from '@shared/demo/demoProductionEngine';
 
 export const lineProductionService = {
   getDailyProduction: async (lineID, date) => {
     const params = { fecha: date };
+    if (isDemoModeEnabled()) {
+      try {
+        const response = await httpClient.get(`api/${lineID}/production`, { params });
+        if (response.data?.produccion) {
+          return mergeRealDailyProductionWithDemo(response.data, date, lineID);
+        }
+      } catch (err) {
+        console.warn(`Modo Demo: usando respaldo para la línea ${lineID}:`, err);
+      }
+      return buildFallbackDailyProduction(date, lineID);
+    }
     const response = await httpClient.get(`api/${lineID}/production`, { params });
     return response.data;
   },

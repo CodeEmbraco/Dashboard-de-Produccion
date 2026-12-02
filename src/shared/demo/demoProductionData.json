@@ -1,0 +1,266 @@
+{
+  "version": "1.0",
+  "description": "Datos mock de producción positiva (sin pérdidas) para los 26 intervalos del día (07:00 - 07:00).",
+  "slots": [
+    {
+      "Orden": 1,
+      "Turno": "D",
+      "Hora": "07:00 - 08:00",
+      "Hora_Slot": "07:00 - 08:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 300,
+      "ProduccionTotal": 305,
+      "Modelos": "MOD-48A, MOD-52B"
+    },
+    {
+      "Orden": 2,
+      "Turno": "D",
+      "Hora": "08:00 - 09:00",
+      "Hora_Slot": "08:00 - 09:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 300,
+      "ProduccionTotal": 305,
+      "Modelos": "MOD-48A, MOD-52B"
+    },
+    {
+      "Orden": 3,
+      "Turno": "D",
+      "Hora": "09:00 - 10:00",
+      "Hora_Slot": "09:00 - 10:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 300,
+      "ProduccionTotal": 315,
+      "Modelos": "MOD-52B"
+    },
+    {
+      "Orden": 4,
+      "Turno": "D",
+      "Hora": "10:00 - 11:00",
+      "Hora_Slot": "10:00 - 11:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 300,
+      "ProduccionTotal": 298,
+      "Modelos": "MOD-52B, MOD-60C"
+    },
+    {
+      "Orden": 5,
+      "Turno": "D",
+      "Hora": "11:00 - 12:00",
+      "Hora_Slot": "11:00 - 12:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 305,
+      "Modelos": "MOD-60C"
+    },
+    {
+      "Orden": 6,
+      "Turno": "D",
+      "Hora": "12:00 - 13:00",
+      "Hora_Slot": "12:00 - 13:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 303,
+      "Modelos": "MOD-60C, MOD-48A"
+    },
+    {
+      "Orden": 7,
+      "Turno": "D",
+      "Hora": "13:00 - 14:00",
+      "Hora_Slot": "13:00 - 14:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 305,
+      "Modelos": "MOD-48A"
+    },
+    {
+      "Orden": 8,
+      "Turno": "D",
+      "Hora": "14:00 - 15:00",
+      "Hora_Slot": "14:00 - 15:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 305,
+      "Modelos": "MOD-48A, MOD-52B"
+    },
+    {
+      "Orden": 9,
+      "Turno": "D",
+      "Hora": "15:00 - 15:30",
+      "Hora_Slot": "15:00 - 15:30",
+      "DuracionMinutos": 30,
+      "MetaEfectiva": 60,
+      "ProduccionTotal": 300,
+      "Modelos": "MOD-52B"
+    },
+    {
+      "Orden": 10,
+      "Turno": "E",
+      "Hora": "15:30 - 16:00",
+      "Hora_Slot": "15:30 - 16:00",
+      "DuracionMinutos": 30,
+      "MetaEfectiva": 60,
+      "ProduccionTotal": 63,
+      "Modelos": "MOD-52B"
+    },
+    {
+      "Orden": 11,
+      "Turno": "E",
+      "Hora": "16:00 - 17:00",
+      "Hora_Slot": "16:00 - 17:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 125,
+      "Modelos": "MOD-52B, MOD-60C"
+    },
+    {
+      "Orden": 12,
+      "Turno": "E",
+      "Hora": "17:00 - 18:00",
+      "Hora_Slot": "17:00 - 18:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 128,
+      "Modelos": "MOD-60C"
+    },
+    {
+      "Orden": 13,
+      "Turno": "E",
+      "Hora": "18:00 - 19:00",
+      "Hora_Slot": "18:00 - 19:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 126,
+      "Modelos": "MOD-60C, MOD-48A"
+    },
+    {
+      "Orden": 14,
+      "Turno": "E",
+      "Hora": "19:00 - 20:00",
+      "Hora_Slot": "19:00 - 20:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 131,
+      "Modelos": "MOD-48A"
+    },
+    {
+      "Orden": 15,
+      "Turno": "E",
+      "Hora": "20:00 - 21:00",
+      "Hora_Slot": "20:00 - 21:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 124,
+      "Modelos": "MOD-48A, MOD-52B"
+    },
+    {
+      "Orden": 16,
+      "Turno": "E",
+      "Hora": "21:00 - 22:00",
+      "Hora_Slot": "21:00 - 22:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 127,
+      "Modelos": "MOD-52B"
+    },
+    {
+      "Orden": 17,
+      "Turno": "E",
+      "Hora": "22:00 - 23:00",
+      "Hora_Slot": "22:00 - 23:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 129,
+      "Modelos": "MOD-52B, MOD-60C"
+    },
+    {
+      "Orden": 18,
+      "Turno": "E",
+      "Hora": "23:00 - 23:30",
+      "Hora_Slot": "23:00 - 23:30",
+      "DuracionMinutos": 30,
+      "MetaEfectiva": 60,
+      "ProduccionTotal": 64,
+      "Modelos": "MOD-60C"
+    },
+    {
+      "Orden": 19,
+      "Turno": "F",
+      "Hora": "23:30 - 00:00",
+      "Hora_Slot": "23:30 - 00:00",
+      "DuracionMinutos": 30,
+      "MetaEfectiva": 60,
+      "ProduccionTotal": 63,
+      "Modelos": "MOD-60C"
+    },
+    {
+      "Orden": 20,
+      "Turno": "F",
+      "Hora": "00:00 - 01:00",
+      "Hora_Slot": "00:00 - 01:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 125,
+      "Modelos": "MOD-48A"
+    },
+    {
+      "Orden": 21,
+      "Turno": "F",
+      "Hora": "01:00 - 02:00",
+      "Hora_Slot": "01:00 - 02:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 126,
+      "Modelos": "MOD-48A, MOD-52B"
+    },
+    {
+      "Orden": 22,
+      "Turno": "F",
+      "Hora": "02:00 - 03:00",
+      "Hora_Slot": "02:00 - 03:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 128,
+      "Modelos": "MOD-52B"
+    },
+    {
+      "Orden": 23,
+      "Turno": "F",
+      "Hora": "03:00 - 04:00",
+      "Hora_Slot": "03:00 - 04:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 124,
+      "Modelos": "MOD-52B, MOD-60C"
+    },
+    {
+      "Orden": 24,
+      "Turno": "F",
+      "Hora": "04:00 - 05:00",
+      "Hora_Slot": "04:00 - 05:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 127,
+      "Modelos": "MOD-60C"
+    },
+    {
+      "Orden": 25,
+      "Turno": "F",
+      "Hora": "05:00 - 06:00",
+      "Hora_Slot": "05:00 - 06:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 126,
+      "Modelos": "MOD-60C, MOD-48A"
+    },
+    {
+      "Orden": 26,
+      "Turno": "F",
+      "Hora": "06:00 - 07:00",
+      "Hora_Slot": "06:00 - 07:00",
+      "DuracionMinutos": 60,
+      "MetaEfectiva": 120,
+      "ProduccionTotal": 125,
+      "Modelos": "MOD-48A"
+    }
+  ]
+}

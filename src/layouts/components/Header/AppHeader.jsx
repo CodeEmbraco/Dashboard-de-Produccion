@@ -17,7 +17,7 @@ const AppHeader = ({
   onOpenManual,
   bannerText = 'LÍNEAS DE PRODUCCIÓN: Motores Reynosa S.A. de C.V.'
 }) => {
-  const { selectedDate, setSelectedDate } = useProduction();
+  const { selectedDate, setSelectedDate, isDemoMode } = useProduction();
   const todayFormatted = propToday || getFormattedDate();
   const currentDateValue = propDateValue || selectedDate || todayFormatted;
   const isToday = propIsToday !== undefined ? propIsToday : currentDateValue === todayFormatted;
@@ -27,6 +27,14 @@ const AppHeader = ({
     <header className="dashboard-header">
       <div className="header-left">
         <img src={logoNidec} alt="Nidec Logo" className="header-logo" />
+        {/* {isDemoMode && (
+          <span
+            className="header-demo-badge"
+            title="Modo Demo activo: mostrando producción simulada cada 30 segundos"
+          >
+            MODO DEMO
+          </span>
+        )} */}
       </div>
 
       <div className="banner-green">{bannerText}</div>

@@ -9,6 +9,7 @@ import {
   Cpu,
   Database,
   Factory,
+  FlaskConical,
   GitBranch,
   Layers,
   Link2,
@@ -27,6 +28,7 @@ import {
   XCircle
 } from 'lucide-react';
 import { ADMIN_ENTITIES, getEntityByKey } from '../../config/entitiesConfig';
+import { useProduction } from '@shared/components/ProductionProvider/ProductionContext';
 import adminAuthService from '../../services/adminAuthService';
 import adminApiService from '../../services/adminApiService';
 import { extractApiErrorMessage } from '../../services/adminHttpClient';
@@ -82,6 +84,7 @@ const getSearchableText = (row, entity) => {
 
 const AdminView = () => {
   const navigate = useNavigate();
+  const { isDemoMode, setDemoMode } = useProduction();
 
   const [authStatus, setAuthStatus] = useState('checking'); // 'checking' | 'authenticated' | 'unauthenticated'
   const [adminUser, setAdminUser] = useState(null);
@@ -245,6 +248,17 @@ const AdminView = () => {
     setIsLoginModalOpen(false);
   };
 
+  const handleToggleDemoMode = () => {
+    const nextState = !isDemoMode;
+    setDemoMode(nextState);
+    showFeedback(
+      'success',
+      nextState
+        ? 'Modo Demo activado: Dashboard y Tablas muestran datos simulados cada 30s.'
+        : 'Modo Demo desactivado: se restableció la conexión con los datos reales de producción.'
+    );
+  };
+
   const handleLogout = async () => {
     try {
       await adminAuthService.logout();
@@ -387,6 +401,21 @@ const AdminView = () => {
         </div>
 
         <div className="admin-topbar-right">
+          <button
+            type="button"
+            className={`admin-demo-toggle-btn ${isDemoMode ? 'is-active' : ''}`}
+            onClick={handleToggleDemoMode}
+            role="switch"
+            aria-checked={isDemoMode}
+            title="Activa o desactiva datos de producción simulados en Dashboard y Tablas (mantiene activos el resto de endpoints)"
+          >
+            <FlaskConical size={15} />
+            <span>Modo Demo: {isDemoMode ? 'ACTIVO' : 'INACTIVO'}</span>
+            <span className="admin-demo-switch-track" aria-hidden="true">
+              <span className="admin-demo-switch-thumb" />
+            </span>
+          </button>
+
           <span className="admin-user-pill">
             <Lock size={13} />
             {adminUser?.username || 'admin'}

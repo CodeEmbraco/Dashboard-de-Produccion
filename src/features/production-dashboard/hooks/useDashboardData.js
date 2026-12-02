@@ -1,13 +1,21 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { getFormattedDate } from '@shared/utils/dateUtils';
+import { useProduction } from '@shared/components/ProductionProvider/ProductionContext';
+import { DEMO_REFRESH_INTERVAL_MS } from '@shared/demo/demoModeStore';
 import dashboardService from '../services/dashboardService';
 
 export const useDashboardData = (fecha, focusedLineId, apiFunctions = dashboardService) => {
+  const { isDemoMode } = useProduction();
   const [dashboardData, setDashboardData] = useState([]);
   const [hourlyData, setHourlyData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
+  const focusedLineIdRef = useRef(focusedLineId);
+
+  useEffect(() => {
+    focusedLineIdRef.current = focusedLineId;
+  }, [focusedLineId]);
 
   const fetchProduction = useCallback(async (isPoll = false) => {
     if (!isPoll) setLoading(true);
@@ -39,17 +47,25 @@ export const useDashboardData = (fecha, focusedLineId, apiFunctions = dashboardS
   useEffect(() => {
     const isToday = fecha === getFormattedDate();
     fetchProduction();
+    if (focusedLineIdRef.current) {
+      fetchHourlyChart(focusedLineIdRef.current);
+    }
     if (isToday) {
-      const interval = setInterval(() => fetchProduction(true), 30000);
+      const interval = setInterval(() => {
+        fetchProduction(true);
+        if (focusedLineIdRef.current) {
+          fetchHourlyChart(focusedLineIdRef.current);
+        }
+      }, DEMO_REFRESH_INTERVAL_MS);
       return () => clearInterval(interval);
     }
-  }, [fetchProduction, fecha]);
+  }, [fetchProduction, fetchHourlyChart, fecha, isDemoMode]);
 
   useEffect(() => {
     if (focusedLineId) {
       fetchHourlyChart(focusedLineId);
     }
-  }, [focusedLineId, fetchHourlyChart]);
+  }, [focusedLineId, fetchHourlyChart, isDemoMode]);
 
   const toggleShiftDB = useCallback(async (lineId, turnoId, estadoActual) => {
     setIsSaving(true);

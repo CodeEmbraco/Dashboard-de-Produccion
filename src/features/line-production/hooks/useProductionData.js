@@ -1,8 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getFormattedDate } from '@shared/utils/dateUtils';
+import { useProduction } from '@shared/components/ProductionProvider/ProductionContext';
+import { DEMO_REFRESH_INTERVAL_MS } from '@shared/demo/demoModeStore';
 import { construirEsqueletoTabla } from '../utils/tableBuilder';
 
 export const useProductionData = (linea, fecha, turno, apiFunctions) => {
+  const { isDemoMode } = useProduction();
   const [data, setData] = useState({
     tableItems: [],
     porHora: [],
@@ -162,10 +165,10 @@ export const useProductionData = (linea, fecha, turno, apiFunctions) => {
     const isToday = fecha === getFormattedDate();
     fetchAll();
     if (isToday && turno !== '0') {
-      const interval = setInterval(() => fetchAll(true), 30000);
+      const interval = setInterval(() => fetchAll(true), DEMO_REFRESH_INTERVAL_MS);
       return () => clearInterval(interval);
     }
-  }, [fetchAll, fecha, turno]);
+  }, [fetchAll, fecha, turno, isDemoMode]);
 
   return {
     ...data,
