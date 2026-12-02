@@ -13,9 +13,6 @@ import { adaptDashboardData, defaultLine } from '../adapters/dashboardAdapter';
 import FeaturedLineCard from './FeaturedLineCard/FeaturedLineCard';
 import BottomTicker from './BottomTicker/BottomTicker';
 
-import mockData from '../../../mock.json';
-
-const initialData = adaptDashboardData(mockData);
 
 const DashboardView = () => {
   const { selectedDate, setSelectedDate } = useProduction();
@@ -24,7 +21,7 @@ const DashboardView = () => {
   const isToday = currentDateValue === todayFormatted;
 
   const location = useLocation();
-  const [linesData, setLinesData] = useState(initialData);
+  const [linesData, setLinesData] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [activeTab, setActiveTab] = useState(
     () => location.state?.activeTab || 'dashboard'

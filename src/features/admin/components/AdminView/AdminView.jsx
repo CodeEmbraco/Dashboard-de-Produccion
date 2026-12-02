@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -102,6 +102,7 @@ const AdminView = () => {
   const [loadingRows, setLoadingRows] = useState(false);
   const [rowsError, setRowsError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
+  const rowsRequestIdRef = useRef(0);
 
   const [formModalState, setFormModalState] = useState({
     isOpen: false,
@@ -166,16 +167,22 @@ const AdminView = () => {
   }, [handleAuthError]);
 
   const loadEntityRows = useCallback(
-    async (entity) => {
+    async (entity, { clearBeforeLoad = false } = {}) => {
       if (!entity) return;
+      const requestId = ++rowsRequestIdRef.current;
+      if (clearBeforeLoad) {
+        setRows([]);
+      }
       setLoadingRows(true);
       setRowsError('');
       try {
         const data = await entity.list();
+        if (requestId !== rowsRequestIdRef.current) return;
         const list = Array.isArray(data) ? data : [];
         setRows(list);
         setEntityCounts((prev) => ({ ...prev, [entity.key]: list.length }));
       } catch (err) {
+        if (requestId !== rowsRequestIdRef.current) return;
         if (!handleAuthError(err)) {
           setRowsError(
             extractApiErrorMessage(err, `No se pudo cargar el listado de ${entity.label}.`)
@@ -183,7 +190,9 @@ const AdminView = () => {
           setRows([]);
         }
       } finally {
-        setLoadingRows(false);
+        if (requestId === rowsRequestIdRef.current) {
+          setLoadingRows(false);
+        }
       }
     },
     [handleAuthError]
@@ -226,7 +235,7 @@ const AdminView = () => {
   useEffect(() => {
     if (authStatus === 'authenticated' && activeEntity) {
       setSearchTerm('');
-      loadEntityRows(activeEntity);
+      loadEntityRows(activeEntity, { clearBeforeLoad: true });
     }
   }, [authStatus, activeEntity, loadEntityRows]);
 
@@ -537,8 +546,15 @@ const AdminView = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredRows.map((row) => {
-                    const rowKey = activeEntity.getRowKey(row);
+                  {filteredRows.map((row, index) => {
+                    const rawKey = activeEntity.getRowKey(row);
+                    const rowKey =
+                      rawKey !== null &&
+                      rawKey !== undefined &&
+                      rawKey !== 'undefined' &&
+                      rawKey !== ''
+                        ? rawKey
+                        : `${activeEntity.key}-row-${index}`;
                     return (
                       <tr key={rowKey}>
                         {activeEntity.columns.map((col) => {
@@ -609,38 +625,40 @@ const AdminView = () => {
                           return <td key={col.key}>{displayVal}</td>;
                         })}
 
-                        <td className="admin-actions-cell">
-                          {activeEntity.canUpdate && (
+                        <td className="admin-actions-td">
+                          <div className="admin-actions-cell">
+                            {activeEntity.canUpdate && (
+                              <button
+                                type="button"
+                                className="admin-row-btn edit"
+                                onClick={() =>
+                                  setFormModalState({
+                                    isOpen: true,
+                                    mode: 'edit',
+                                    row
+                                  })
+                                }
+                                title="Editar registro"
+                              >
+                                <Pencil size={14} />
+                                <span>Editar</span>
+                              </button>
+                            )}
                             <button
                               type="button"
-                              className="admin-row-btn edit"
+                              className="admin-row-btn delete"
                               onClick={() =>
-                                setFormModalState({
+                                setDeleteModalState({
                                   isOpen: true,
-                                  mode: 'edit',
                                   row
                                 })
                               }
-                              title="Editar registro"
+                              title="Eliminar registro"
                             >
-                              <Pencil size={14} />
-                              <span>Editar</span>
+                              <Trash2 size={14} />
+                              <span>Baja</span>
                             </button>
-                          )}
-                          <button
-                            type="button"
-                            className="admin-row-btn delete"
-                            onClick={() =>
-                              setDeleteModalState({
-                                isOpen: true,
-                                row
-                              })
-                            }
-                            title="Eliminar registro"
-                          >
-                            <Trash2 size={14} />
-                            <span>Baja</span>
-                          </button>
+                          </div>
                         </td>
                       </tr>
                     );

@@ -476,8 +476,13 @@
   width: 175px;
 }
 
+.admin-actions-td {
+  text-align: right;
+  white-space: nowrap;
+}
+
 .admin-actions-cell {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
