@@ -33,21 +33,33 @@ const FeaturedLineCard = ({
       code: '1 (D)',
       prod: t1Prod,
       shiftObj: currentLine.turnos?.T1,
-      width: getShiftBarWidth(t1Prod, currentLine.turnos?.T1, currentLine.meta)
+      activo: currentLine.turnos?.T1?.activo !== false,
+      width:
+        currentLine.turnos?.T1?.activo === false
+          ? 0
+          : getShiftBarWidth(t1Prod, currentLine.turnos?.T1, currentLine.meta)
     },
     {
       label: 'T2:',
       code: '2 (E)',
       prod: t2Prod,
       shiftObj: currentLine.turnos?.T2,
-      width: getShiftBarWidth(t2Prod, currentLine.turnos?.T2, currentLine.meta)
+      activo: currentLine.turnos?.T2?.activo !== false,
+      width:
+        currentLine.turnos?.T2?.activo === false
+          ? 0
+          : getShiftBarWidth(t2Prod, currentLine.turnos?.T2, currentLine.meta)
     },
     {
       label: 'T3:',
       code: '3 (F)',
       prod: t3Prod,
       shiftObj: currentLine.turnos?.T3,
-      width: getShiftBarWidth(t3Prod, currentLine.turnos?.T3, currentLine.meta)
+      activo: currentLine.turnos?.T3?.activo !== false,
+      width:
+        currentLine.turnos?.T3?.activo === false
+          ? 0
+          : getShiftBarWidth(t3Prod, currentLine.turnos?.T3, currentLine.meta)
     }
   ];
 
@@ -150,12 +162,16 @@ const FeaturedLineCard = ({
               {shifts.map((shift) => (
                 <div
                   key={shift.label}
-                  className="featured-bar-row"
-                  title={`Turno ${shift.code}: Producción ${shift.prod} | Meta: ${
-                    shift.shiftObj?.meta ?? 0
-                  } | Eficiencia: ${shift.shiftObj?.eficiencia ?? 0}% | Pérdida: ${
-                    shift.shiftObj?.downtime ?? 0
-                  } min`}
+                  className={`featured-bar-row ${!shift.activo ? 'is-inactive' : ''}`}
+                  title={
+                    shift.activo
+                      ? `Turno ${shift.code}: Producción ${shift.prod} | Meta: ${
+                          shift.shiftObj?.meta ?? 0
+                        } | Eficiencia: ${shift.shiftObj?.eficiencia ?? 0}% | Pérdida: ${
+                          shift.shiftObj?.downtime ?? 0
+                        } min`
+                      : `Turno ${shift.code}: Desactivado`
+                  }
                 >
                   <span className="lbl-t">{shift.label}</span>
                   <div className="bar-track">
@@ -164,7 +180,7 @@ const FeaturedLineCard = ({
                       style={{ width: `${shift.width}%` }}
                     ></div>
                   </div>
-                  <span className="val-t">{shift.prod}</span>
+                  <span className="val-t">{shift.activo ? shift.prod : 'OFF'}</span>
                 </div>
               ))}
             </div>

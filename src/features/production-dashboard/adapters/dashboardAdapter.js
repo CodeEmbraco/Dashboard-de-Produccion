@@ -1,5 +1,26 @@
 import { normalizeLineImageUrl, resolveLineFromCatalog } from '@shared/config/lineConfig';
+import { normalizeShiftCode } from '@shared/utils/shiftUtils';
 import placeholderImg from '/images/placeholder.png';
+
+const resolveActiveShiftsSet = (rawTurnosActivos) => {
+  if (!Array.isArray(rawTurnosActivos)) {
+    return new Set(['D', 'E', 'F']);
+  }
+
+  const activeSet = new Set();
+  for (const entry of rawTurnosActivos) {
+    if (entry && typeof entry === 'object') {
+      if (entry.Activo || entry.ACTIVO) {
+        const code = normalizeShiftCode(entry.Turno ?? entry.turno ?? entry.code ?? entry.id);
+        if (code) activeSet.add(code);
+      }
+    } else {
+      const code = normalizeShiftCode(entry);
+      if (code) activeSet.add(code);
+    }
+  }
+  return activeSet;
+};
 
 /**
  * Busca la imagen correspondiente en el catálogo dinámico de líneas basándose en lineId o nombre.
@@ -29,10 +50,12 @@ export const defaultLine = {
   perdidaNoJustificada: 0,
   values: { t1: 0, tt: 0, t2: 0, t3: 0, d: 0, e: 0, f: 0 },
   turnos: {
-    T1: { produccion: 0, meta: 0, metaEfectiva: 0, metaAcumulada: 0, eficiencia: 0, perdidaJustificada: 0, perdidaNoJustificada: 0, downtime: 0 },
-    T2: { produccion: 0, meta: 0, metaEfectiva: 0, metaAcumulada: 0, eficiencia: 0, perdidaJustificada: 0, perdidaNoJustificada: 0, downtime: 0 },
-    T3: { produccion: 0, meta: 0, metaEfectiva: 0, metaAcumulada: 0, eficiencia: 0, perdidaJustificada: 0, perdidaNoJustificada: 0, downtime: 0 }
+    T1: { produccion: 0, meta: 0, metaEfectiva: 0, metaAcumulada: 0, eficiencia: 0, perdidaJustificada: 0, perdidaNoJustificada: 0, downtime: 0, activo: true },
+    T2: { produccion: 0, meta: 0, metaEfectiva: 0, metaAcumulada: 0, eficiencia: 0, perdidaJustificada: 0, perdidaNoJustificada: 0, downtime: 0, activo: true },
+    T3: { produccion: 0, meta: 0, metaEfectiva: 0, metaAcumulada: 0, eficiencia: 0, perdidaJustificada: 0, perdidaNoJustificada: 0, downtime: 0, activo: true }
   },
+  turnosActivos: ['D', 'E', 'F'],
+  hasActiveShifts: true,
   downtime: {
     totalMin: 0,
     perdidaJustificada: 0,
@@ -175,9 +198,19 @@ export const adaptLineData = (item, index = 0, linesCatalog = []) => {
     item.iconImg ??
     getLineImage(lineId, title, linesCatalog);
 
+  const activeShiftsSet = resolveActiveShiftsSet(
+    item.produccion?.turnosActivos ?? item.turnosActivos
+  );
+  const t1Activo = activeShiftsSet.has('D');
+  const t2Activo = activeShiftsSet.has('E');
+  const t3Activo = activeShiftsSet.has('F');
+  const turnosActivos = Array.from(activeShiftsSet);
+  const hasActiveShifts = t1Activo || t2Activo || t3Activo;
+
   const turno1Data = {
     nombre: 'Turno 1',
     code: 'D',
+    activo: t1Activo,
     produccion: t1Prod,
     meta: t1Meta,
     metaEfectiva: t1MetaEfectiva,
@@ -191,6 +224,7 @@ export const adaptLineData = (item, index = 0, linesCatalog = []) => {
   const turno2Data = {
     nombre: 'Turno 2',
     code: 'E',
+    activo: t2Activo,
     produccion: t2Prod,
     meta: t2Meta,
     metaEfectiva: t2MetaEfectiva,
@@ -204,6 +238,7 @@ export const adaptLineData = (item, index = 0, linesCatalog = []) => {
   const turno3Data = {
     nombre: 'Turno 3',
     code: 'F',
+    activo: t3Activo,
     produccion: t3Prod,
     meta: t3Meta,
     metaEfectiva: t3MetaEfectiva,
@@ -229,6 +264,8 @@ export const adaptLineData = (item, index = 0, linesCatalog = []) => {
     eficiencia,
     perdidaJustificada,
     perdidaNoJustificada,
+    turnosActivos,
+    hasActiveShifts,
     values: {
       t1: t1Prod,
       tt: t1Prod,

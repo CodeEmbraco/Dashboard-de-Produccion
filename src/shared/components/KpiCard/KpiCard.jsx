@@ -27,9 +27,13 @@ const KpiCard = ({
   const t2Val = values?.t2 ?? 0;
   const t3Val = values?.t3 ?? 0;
 
-  const t1Width = calculateShiftBarWidth(t1Val, turnos?.T1, meta);
-  const t2Width = calculateShiftBarWidth(t2Val, turnos?.T2, meta);
-  const t3Width = calculateShiftBarWidth(t3Val, turnos?.T3, meta);
+  const t1Active = turnos?.T1?.activo !== false;
+  const t2Active = turnos?.T2?.activo !== false;
+  const t3Active = turnos?.T3?.activo !== false;
+
+  const t1Width = t1Active ? calculateShiftBarWidth(t1Val, turnos?.T1, meta) : 0;
+  const t2Width = t2Active ? calculateShiftBarWidth(t2Val, turnos?.T2, meta) : 0;
+  const t3Width = t3Active ? calculateShiftBarWidth(t3Val, turnos?.T3, meta) : 0;
 
   const borderColor =
     colorClass === 'status-green'
@@ -55,26 +59,26 @@ const KpiCard = ({
         </div>
 
         <div className="kpi-mini-bars">
-          <div className="mini-bar-row">
+          <div className={`mini-bar-row ${!t1Active ? 'is-inactive' : ''}`}>
             <span className="bar-lbl">T1:</span>
             <div className="mini-bar-track">
               <div className="mini-bar-fill fill-status-green" style={{ width: `${t1Width}%` }}></div>
             </div>
-            <span className="bar-val">{t1Val}</span>
+            <span className="bar-val">{t1Active ? t1Val : 'OFF'}</span>
           </div>
-          <div className="mini-bar-row">
+          <div className={`mini-bar-row ${!t2Active ? 'is-inactive' : ''}`}>
             <span className="bar-lbl">T2:</span>
             <div className="mini-bar-track">
               <div className="mini-bar-fill fill-status-green" style={{ width: `${t2Width}%` }}></div>
             </div>
-            <span className="bar-val">{t2Val}</span>
+            <span className="bar-val">{t2Active ? t2Val : 'OFF'}</span>
           </div>
-          <div className="mini-bar-row">
+          <div className={`mini-bar-row ${!t3Active ? 'is-inactive' : ''}`}>
             <span className="bar-lbl">T3:</span>
             <div className="mini-bar-track">
               <div className="mini-bar-fill fill-status-green" style={{ width: `${t3Width}%` }}></div>
             </div>
-            <span className="bar-val">{t3Val}</span>
+            <span className="bar-val">{t3Active ? t3Val : 'OFF'}</span>
           </div>
         </div>
       </div>

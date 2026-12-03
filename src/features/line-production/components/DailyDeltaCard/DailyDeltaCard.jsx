@@ -16,7 +16,6 @@ const DailyDeltaCard = ({
 
   const hasActiveShifts =
     activeShifts.length === 0 || activeShifts.some((s) => s.Activo || s.ACTIVO);
-
   const deltaColor =
     !hasActiveShifts || accGoal === 0
       ? '#008040'
@@ -29,9 +28,9 @@ const DailyDeltaCard = ({
   const displayValue = Math.min(Math.max(Number(eficiencia) || 0, 0), 100);
 
   const shifts = [
-    { id: '1', label: 'T1', value: totalTurno[0]?.contador ?? 0 },
-    { id: '2', label: 'T2', value: totalTurno[1]?.contador ?? 0 },
-    { id: '3', label: 'T3', value: totalTurno[2]?.contador ?? 0 }
+    { id: 'D', label: 'T1', value: totalTurno[0]?.contador ?? 0 },
+    { id: 'E', label: 'T2', value: totalTurno[1]?.contador ?? 0 },
+    { id: 'F', label: 'T3', value: totalTurno[2]?.contador ?? 0 }
   ];
 
   return (

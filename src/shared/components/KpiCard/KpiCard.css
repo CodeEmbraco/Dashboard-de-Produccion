@@ -82,6 +82,20 @@
   gap: 6px;
 }
 
+.mini-bar-row.is-inactive {
+  opacity: 0.42;
+}
+
+.mini-bar-row.is-inactive .bar-lbl {
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.mini-bar-row.is-inactive .bar-val {
+  color: #94a3b8;
+  font-size: 0.78em;
+}
+
 .bar-lbl {
   color: #334155;
   min-width: 2.2ch;

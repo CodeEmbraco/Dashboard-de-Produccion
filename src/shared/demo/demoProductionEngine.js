@@ -1,5 +1,17 @@
 import { getFormattedDate } from '@shared/utils/dateUtils';
-import { horasEsperadas } from '@shared/utils/shiftUtils';
+import { horasEsperadas, normalizeShiftCode } from '@shared/utils/shiftUtils';
+
+const resolveActiveShiftsSet = (rawTurnosActivos) => {
+  if (!Array.isArray(rawTurnosActivos)) {
+    return new Set(['D', 'E', 'F']);
+  }
+  const activeSet = new Set();
+  for (const entry of rawTurnosActivos) {
+    const code = normalizeShiftCode(entry);
+    if (code) activeSet.add(code);
+  }
+  return activeSet;
+};
 
 /**
  * Genera un número entero determinista entre min y max (por defecto 2 a 5)
@@ -104,13 +116,27 @@ const computeSlotDemoProduction = ({
   return 0;
 };
 
-const mergeShiftWithDemo = (realShift, { lineId, fecha, shiftKey, isPast, isFuture }) => {
+const mergeShiftWithDemo = (
+  realShift,
+  { lineId, fecha, shiftKey, isPast, isFuture, isActive = true }
+) => {
   const realMeta =
     realShift?.metaTotal !== undefined
       ? Number(realShift.metaTotal)
       : realShift?.meta !== undefined
         ? Number(realShift.meta)
         : 0;
+
+  if (!isActive) {
+    return {
+      produccion: 0,
+      meta: realMeta,
+      metaEfectiva: 0,
+      eficiencia: 0,
+      perdidaJustificada: 0,
+      perdidaNoJustificada: 0
+    };
+  }
 
   const realMetaEfectiva =
     realShift?.metaEfectiva !== undefined
@@ -304,21 +330,26 @@ export const mergeRealDailyProductionWithDemo = (
   const isFuture = targetDate > today;
   const nowMinutes = getQuantizedNowMinutes(now);
 
+  const activeShiftsSet = resolveActiveShiftsSet(realProd.turnosActivos);
   const realPorHora = Array.isArray(realProd.porHora) ? realProd.porHora : [];
 
   const mergedPorHora = realPorHora.map((realSlot) => {
     const slotStr = realSlot.Hora_Slot || realSlot.Hora || '';
     const realMeta = Number(realSlot.MetaEfectiva ?? 0);
+    const slotShiftCode = normalizeShiftCode(realSlot.Turno);
+    const isSlotShiftActive = !slotShiftCode || activeShiftsSet.has(slotShiftCode);
 
-    const demoProd = computeSlotDemoProduction({
-      realMeta,
-      slotStr,
-      lineId,
-      fecha: targetDate,
-      isPast,
-      isFuture,
-      nowMinutes
-    });
+    const demoProd = isSlotShiftActive
+      ? computeSlotDemoProduction({
+          realMeta,
+          slotStr,
+          lineId,
+          fecha: targetDate,
+          isPast,
+          isFuture,
+          nowMinutes
+        })
+      : 0;
 
     return {
       ...realSlot,
@@ -340,21 +371,24 @@ export const mergeRealDailyProductionWithDemo = (
       fecha: targetDate,
       shiftKey: 'T1',
       isPast,
-      isFuture
+      isFuture,
+      isActive: activeShiftsSet.has('D')
     }),
     T2: mergeShiftWithDemo(extractRealShift(realTurnos, 'T2'), {
       lineId,
       fecha: targetDate,
       shiftKey: 'T2',
       isPast,
-      isFuture
+      isFuture,
+      isActive: activeShiftsSet.has('E')
     }),
     T3: mergeShiftWithDemo(extractRealShift(realTurnos, 'T3'), {
       lineId,
       fecha: targetDate,
       shiftKey: 'T3',
       isPast,
-      isFuture
+      isFuture,
+      isActive: activeShiftsSet.has('F')
     })
   };
 
@@ -395,6 +429,9 @@ export const mergeRealDashboardProductionWithDemo = (
     const lineId = String(line?.LineId ?? line?.lineId ?? line?.id ?? index + 1);
     const realProd = line?.produccion || {};
     const realTurnos = realProd.turnos || line?.turnos || {};
+    const activeShiftsSet = resolveActiveShiftsSet(
+      realProd.turnosActivos ?? line?.turnosActivos
+    );
 
     const mergedTurnos = {
       T1: mergeShiftWithDemo(extractRealShift(realTurnos, 'T1'), {
@@ -402,21 +439,24 @@ export const mergeRealDashboardProductionWithDemo = (
         fecha: targetDate,
         shiftKey: 'T1',
         isPast,
-        isFuture
+        isFuture,
+        isActive: activeShiftsSet.has('D')
       }),
       T2: mergeShiftWithDemo(extractRealShift(realTurnos, 'T2'), {
         lineId,
         fecha: targetDate,
         shiftKey: 'T2',
         isPast,
-        isFuture
+        isFuture,
+        isActive: activeShiftsSet.has('E')
       }),
       T3: mergeShiftWithDemo(extractRealShift(realTurnos, 'T3'), {
         lineId,
         fecha: targetDate,
         shiftKey: 'T3',
         isPast,
-        isFuture
+        isFuture,
+        isActive: activeShiftsSet.has('F')
       })
     };
 

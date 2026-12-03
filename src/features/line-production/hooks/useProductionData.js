@@ -78,24 +78,48 @@ export const useProductionData = (linea, fecha, turno, apiFunctions) => {
       const t2Data = turnos.T2 || turnos.E || { produccion: 0, meta: 0 };
       const t3Data = turnos.T3 || turnos.F || { produccion: 0, meta: 0 };
 
+      const isCurrentDay = fecha === getFormattedDate();
+      const resolveGoal = (obj) => {
+        if (!obj) return 0;
+        return isCurrentDay
+          ? (obj.metaEfectiva ?? obj.meta ?? 0)
+          : (obj.meta ?? obj.metaEfectiva ?? 0);
+      };
+
       const tableItems = construirEsqueletoTabla(fecha, turno, porHora);
 
+      const totalDiaProd = totalDia.produccion ?? 0;
+      const metaDiaDB = resolveGoal(totalDia);
+      const eficienciaDia = isCurrentDay
+        ? (totalDia.eficiencia ?? 0)
+        : metaDiaDB > 0
+          ? Number(((totalDiaProd / metaDiaDB) * 100).toFixed(2))
+          : (totalDia.eficiencia ?? 0);
+
+      const totalTurnoProd = currentShiftData.produccion ?? 0;
+      const metaTurnoDB = resolveGoal(currentShiftData);
+      const eficienciaTurno = isCurrentDay
+        ? (currentShiftData.eficiencia ?? 0)
+        : metaTurnoDB > 0
+          ? Number(((totalTurnoProd / metaTurnoDB) * 100).toFixed(2))
+          : (currentShiftData.eficiencia ?? 0);
+
       const totalDelta = [
-        { turno: 1, contador: t1Data.produccion, MetaEfectivaTurno: t1Data.metaEfectiva ?? t1Data.meta },
-        { turno: 2, contador: t2Data.produccion, MetaEfectivaTurno: t2Data.metaEfectiva ?? t2Data.meta },
-        { turno: 3, contador: t3Data.produccion, MetaEfectivaTurno: t3Data.metaEfectiva ?? t3Data.meta }
+        { turno: 1, contador: t1Data.produccion, MetaEfectivaTurno: resolveGoal(t1Data) },
+        { turno: 2, contador: t2Data.produccion, MetaEfectivaTurno: resolveGoal(t2Data) },
+        { turno: 3, contador: t3Data.produccion, MetaEfectivaTurno: resolveGoal(t3Data) }
       ];
 
       setData((prev) => ({
         ...prev,
         tableItems,
         porHora,
-        totalDia: totalDia.produccion ?? 0,
-        metaDiaDB: totalDia.metaEfectiva ?? totalDia.meta ?? 0,
-        eficienciaDia: totalDia.eficiencia ?? 0,
-        totalTurno: currentShiftData.produccion ?? 0,
-        metaTurnoDB: currentShiftData.metaEfectiva ?? currentShiftData.meta ?? 0,
-        eficienciaTurno: currentShiftData.eficiencia ?? 0,
+        totalDia: totalDiaProd,
+        metaDiaDB,
+        eficienciaDia,
+        totalTurno: totalTurnoProd,
+        metaTurnoDB,
+        eficienciaTurno,
         totalDelta,
         shiftsStatus: shiftsStatus || [],
         loading: false,

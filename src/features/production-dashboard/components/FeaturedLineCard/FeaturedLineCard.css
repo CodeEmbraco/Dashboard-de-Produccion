@@ -288,6 +288,24 @@
   font-variant-numeric: tabular-nums;
 }
 
+.featured-bar-row.is-inactive {
+  opacity: 0.42;
+}
+
+.featured-bar-row.is-inactive .lbl-t {
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.featured-bar-row.is-inactive .bar-track {
+  background-color: #e2e8f0;
+}
+
+.featured-bar-row.is-inactive .val-t {
+  color: #94a3b8;
+  font-size: 0.78em;
+}
+
 .zero-mascot-wrapper {
   position: relative;
   display: flex;
