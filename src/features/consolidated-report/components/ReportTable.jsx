@@ -1,6 +1,16 @@
 import React from 'react';
 
-const ReportTable = ({ filteredData, totals }) => {
+const TOTAL_COLUMNS = 10;
+
+const ReportTable = ({
+  filteredData = [],
+  totals,
+  loading = false,
+  exportingLineId = null,
+  onExportLine
+}) => {
+  const isEmpty = !loading && filteredData.length === 0;
+
   return (
     <div className="report-table-wrapper">
       <table className="report-table">
@@ -12,72 +22,101 @@ const ReportTable = ({ filteredData, totals }) => {
             <th rowSpan="2">% Cumplimiento</th>
             <th rowSpan="2">Delta</th>
             <th rowSpan="2">UPH</th>
-            <th rowSpan="2">Line Stop (min)</th>
-            <th colSpan="4" className="col-group-header">PÉRDIDAS (min)</th>
+            <th colSpan="3" className="col-group-header">PÉRDIDAS (min)</th>
+            <th rowSpan="2">Detalle</th>
           </tr>
           <tr className="sub-header-row">
-            <th>Proceso</th>
-            <th>Línea</th>
-            <th>Materiales</th>
-            <th>Calidad</th>
+            <th>Calculadas</th>
+            <th>Justificadas</th>
+            <th>No Justificadas</th>
           </tr>
         </thead>
         <tbody>
-          {filteredData.map((row) => (
-            <tr key={row.id}>
-              <td className="col-name-cell">
-                <span className="line-text-name">{row.name}</span>
+          {loading ? (
+            <tr>
+              <td colSpan={TOTAL_COLUMNS} className="report-state-cell">
+                Cargando información del reporte...
               </td>
-              <td className="bold-num">{row.plan}</td>
-              <td className="bold-num">{row.real}</td>
+            </tr>
+          ) : isEmpty ? (
+            <tr>
+              <td colSpan={TOTAL_COLUMNS} className="report-state-cell">
+                No hay información disponible para los filtros seleccionados.
+              </td>
+            </tr>
+          ) : (
+            filteredData.map((row) => {
+              const isExportingRow = exportingLineId === row.id;
+
+              return (
+                <tr key={row.id}>
+                  <td className="col-name-cell">
+                    <span className="line-text-name">{row.name}</span>
+                  </td>
+                  <td className="bold-num">{row.plan}</td>
+                  <td className="bold-num">{row.real}</td>
+                  <td>
+                    <div className="pct-progress-cell">
+                      <span>{row.pct}%</span>
+                      <div className="mini-bar-bg">
+                        <div
+                          className="mini-bar-fill bg-green"
+                          style={{ width: `${Math.min(Math.max(row.pct, 0), 100)}%` }}
+                        ></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className={row.delta < 0 ? 'text-red' : 'text-green'}>
+                    {row.delta > 0 ? `+${row.delta}` : row.delta}
+                  </td>
+                  <td>{row.uph}</td>
+                  <td>{row.perdidaCalculada}</td>
+                  <td>{row.perdidaJustificada}</td>
+                  <td>{row.perdidaNoJustificada}</td>
+                  <td>
+                    <button
+                      type="button"
+                      className="export-line-btn"
+                      onClick={() => onExportLine?.(row)}
+                      disabled={isExportingRow}
+                      title={`Exportar desglose de ${row.name} a Excel`}
+                    >
+                      {isExportingRow ? 'Exportando...' : '📊 Excel'}
+                    </button>
+                  </td>
+                </tr>
+              );
+            })
+          )}
+        </tbody>
+        {!loading && filteredData.length > 0 && (
+          <tfoot>
+            <tr className="total-row">
+              <td className="col-name-cell">TOTAL</td>
+              <td>{totals.totalPlan}</td>
+              <td>{totals.totalReal}</td>
               <td>
                 <div className="pct-progress-cell">
-                  <span>{row.pct}%</span>
+                  <span>{totals.totalPct}%</span>
                   <div className="mini-bar-bg">
                     <div
                       className="mini-bar-fill bg-green"
-                      style={{ width: `${Math.min(row.pct, 100)}%` }}
+                      style={{ width: `${Math.min(Math.max(totals.totalPct, 0), 100)}%` }}
                     ></div>
                   </div>
                 </div>
               </td>
-              <td className={row.delta < 0 ? 'text-red' : 'text-green'}>
-                {row.delta > 0 ? `+${row.delta}` : row.delta}
+              <td className={totals.totalDelta < 0 ? 'text-red' : 'text-green'}>
+                {totals.totalDelta > 0 ? `+${totals.totalDelta}` : totals.totalDelta}
               </td>
-              <td>{row.uph}</td>
-              <td>{row.lineStop}</td>
-              <td>{row.proceso}</td>
-              <td>{row.linea}</td>
-              <td>{row.materiales}</td>
-              <td>{row.calidad}</td>
+              <td>{totals.avgUph}</td>
+              <td>{totals.totalPerdidaCalculada}</td>
+              <td>{totals.totalPerdidaJustificada}</td>
+              <td>{totals.totalPerdidaNoJustificada}</td>
+              <td></td>
             </tr>
-          ))}
-        </tbody>
-        <tfoot>
-          <tr className="total-row">
-            <td className="col-name-cell">TOTAL</td>
-            <td>{totals.totalPlan}</td>
-            <td>{totals.totalReal}</td>
-            <td>
-              <div className="pct-progress-cell">
-                <span>{totals.totalPct}%</span>
-                <div className="mini-bar-bg">
-                  <div
-                    className="mini-bar-fill bg-green"
-                    style={{ width: `${Math.min(totals.totalPct, 100)}%` }}
-                  ></div>
-                </div>
-              </div>
-            </td>
-            <td className="text-red">{totals.totalDelta}</td>
-            <td>{totals.avgUph}</td>
-            <td>{totals.totalLineStop}</td>
-            <td>{totals.totalProceso}</td>
-            <td>{totals.totalLinea}</td>
-            <td>{totals.totalMat}</td>
-            <td>{totals.totalCalidad}</td>
-          </tr>
-        </tfoot>
+          </tfoot>
+        )}
       </table>
     </div>
   );

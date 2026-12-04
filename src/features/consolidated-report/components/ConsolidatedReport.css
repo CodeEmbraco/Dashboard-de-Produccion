@@ -43,10 +43,16 @@
   transition: all 0.2s ease;
 }
 
-.export-excel-btn:hover {
+.export-excel-btn:hover:not(:disabled) {
   background-color: #006833;
   transform: translateY(-1px);
   box-shadow: 0 5px 14px rgba(0, 128, 64, 0.3);
+}
+
+.export-excel-btn:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 .excel-icon {
@@ -183,6 +189,63 @@
 
 .total-row .pct-progress-cell span {
   color: white;
+}
+
+.total-row td.text-red {
+  color: #f87171 !important;
+}
+
+.total-row td.text-green {
+  color: #4ade80 !important;
+}
+
+.report-error-banner {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: clamp(0.8rem, 0.72rem + 0.2vw, 1rem);
+  font-weight: 700;
+}
+
+.report-state-cell {
+  padding: 28px 16px !important;
+  color: #64748b !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+}
+
+.export-line-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background-color: #ecfdf5;
+  color: #006833;
+  border: 1px solid #86efac;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: clamp(0.75rem, 0.68rem + 0.18vw, 0.95rem);
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.export-line-btn:hover:not(:disabled) {
+  background-color: #008040;
+  border-color: #008040;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.export-line-btn:disabled {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
 }
 
 .report-footer-note {
