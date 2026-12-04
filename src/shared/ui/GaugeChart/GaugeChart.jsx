@@ -32,7 +32,7 @@ const GaugeChart = ({
   const cx = 100;
   const cy = 92;
   const radius = 70;
-  const strokeWidth = 20;
+  const strokeWidth = 25;
 
   const segments = colors.length;
   const gapDeg = segments > 1 ? 3 : 0;

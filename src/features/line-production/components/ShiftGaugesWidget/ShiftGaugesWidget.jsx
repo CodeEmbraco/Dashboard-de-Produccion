@@ -12,7 +12,7 @@ const ShiftGaugesWidget = ({ percent = 0, real = 0, goal = 0 }) => {
         label="META"
         value={parseInt(goal, 10) || 0}
         percent={1}
-        colors={['#1976D2']}
+        colors={['#d27e17ff']}
         needleColor="#94a3b8"
         valueColor="#1e293b"
       />

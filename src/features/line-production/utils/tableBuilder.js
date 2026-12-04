@@ -1,4 +1,9 @@
-import { horasEsperadas, esHoraTerminada, normalizeShiftCode } from '@shared/utils/shiftUtils';
+import {
+  horasEsperadas,
+  esHoraTerminada,
+  esHoraEnCurso,
+  normalizeShiftCode
+} from '@shared/utils/shiftUtils';
 
 export const construirEsqueletoTabla = (fecha, turno, porHoraBD = []) => {
   const turnoCodigo = normalizeShiftCode(turno);
@@ -38,6 +43,7 @@ export const construirEsqueletoTabla = (fecha, turno, porHoraBD = []) => {
     const horaSlot = item?.Hora_Slot || item?.Hora || '';
     const duracionMinutos = Number(item?.DuracionMinutos) || 60;
     const finalizada = esHoraTerminada(fecha, horaSlot, turnoCodigo);
+    const enCurso = esHoraEnCurso(fecha, horaSlot, turnoCodigo);
     const perdidasDB = item?.Perdidas?.RegistroDB || null;
 
     const baseCalculada = finalizada
@@ -54,6 +60,7 @@ export const construirEsqueletoTabla = (fecha, turno, porHoraBD = []) => {
       duracionMinutos,
       eficiencia: Number(item?.Eficiencia ?? 0),
       finalizada,
+      enCurso,
       real: Number(item?.ProduccionTotal ?? 0),
       meta: Number(item?.MetaEfectiva ?? 0),
       modelos: item?.Modelos || '',

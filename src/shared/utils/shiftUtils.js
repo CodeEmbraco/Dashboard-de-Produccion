@@ -208,20 +208,25 @@ export const horasEsperadas = (turno) => {
   return [];
 };
 
-export const esHoraTerminada = (fecha, horaSlotOrInt, turno) => {
-  if (!fecha) return true;
-
+const getSlotTimeRange = (fecha, horaSlotOrInt, turno) => {
   const [year, month, day] = fecha.split('-').map(Number);
+  const rowStart = new Date(year, month - 1, day);
   const rowEnd = new Date(year, month - 1, day);
   const shiftCode = normalizeShiftCode(turno);
 
   if (typeof horaSlotOrInt === 'string' && horaSlotOrInt.includes('-')) {
     const [startPart, endPart] = horaSlotOrInt.split('-').map((s) => s.trim());
-    const [startHour = 0] = startPart.split(':').map(Number);
+    const [startHour = 0, startMin = 0] = startPart.split(':').map(Number);
     const [endHour = 0, endMin = 0] = endPart.split(':').map(Number);
 
-    // El día de producción inicia a las 07:00 AM; cualquier cierre <= 07:00 AM
-    // (o del turno F después de medianoche) corresponde al día calendario siguiente.
+    // El día de producción inicia a las 07:00 AM; cualquier inicio/cierre después de medianoche
+    // (o del turno F después de las 00:00) corresponde al día calendario siguiente.
+    const startAfterMidnight = startHour < 7;
+    if (startAfterMidnight) {
+      rowStart.setDate(rowStart.getDate() + 1);
+    }
+    rowStart.setHours(startHour, startMin, 0, 0);
+
     const crossesMidnight =
       shiftCode === 'F' &&
       (startHour < 7 || endHour < 7 || (endHour === 7 && endMin === 0));
@@ -229,16 +234,29 @@ export const esHoraTerminada = (fecha, horaSlotOrInt, turno) => {
     if (crossesMidnight || startHour < 7 || (endHour === 0 && startHour >= 23)) {
       rowEnd.setDate(rowEnd.getDate() + 1);
     }
-
     rowEnd.setHours(endHour, endMin, 0, 0);
   } else {
     const horaFija = Number(horaSlotOrInt) || 0;
     if (shiftCode === 'F' && horaFija < 7) {
+      rowStart.setDate(rowStart.getDate() + 1);
       rowEnd.setDate(rowEnd.getDate() + 1);
     }
+    rowStart.setHours(horaFija, 0, 0, 0);
     rowEnd.setHours(horaFija + 1, 0, 0, 0);
   }
 
+  return { rowStart, rowEnd };
+};
+
+export const esHoraTerminada = (fecha, horaSlotOrInt, turno) => {
+  if (!fecha) return true;
+  const { rowEnd } = getSlotTimeRange(fecha, horaSlotOrInt, turno);
+  return new Date() >= rowEnd;
+};
+
+export const esHoraEnCurso = (fecha, horaSlotOrInt, turno) => {
+  if (!fecha) return false;
+  const { rowStart, rowEnd } = getSlotTimeRange(fecha, horaSlotOrInt, turno);
   const now = new Date();
-  return now >= rowEnd;
+  return now >= rowStart && now < rowEnd;
 };

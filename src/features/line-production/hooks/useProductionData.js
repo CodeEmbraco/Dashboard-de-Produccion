@@ -90,9 +90,8 @@ export const useProductionData = (linea, fecha, turno, apiFunctions) => {
 
       const totalDiaProd = totalDia.produccion ?? 0;
       const metaDiaDB = resolveGoal(totalDia);
-      const eficienciaDia = isCurrentDay
-        ? (totalDia.eficiencia ?? 0)
-        : metaDiaDB > 0
+      const eficienciaDia =
+        metaDiaDB > 0
           ? Number(((totalDiaProd / metaDiaDB) * 100).toFixed(2))
           : (totalDia.eficiencia ?? 0);
 

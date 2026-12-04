@@ -5,27 +5,31 @@ const DailyDeltaCard = ({
   total = 0,
   accGoal = 0,
   totalTurno = [],
-  eficiencia = 0,
   activeShifts = [],
   onToggleShift,
   isAdmin,
   onAccessDenied
 }) => {
-  const deltaValue = total - accGoal;
+  const totalNum = Number(total) || 0;
+  const goalNum = Number(accGoal) || 0;
+  const deltaValue = totalNum - goalNum;
   const deltaSign = deltaValue >= 0 ? '+' : '';
+
+  const effectivePercent =
+    goalNum > 0 ? (totalNum / goalNum) * 100 : totalNum > 0 ? 100 : 0;
 
   const hasActiveShifts =
     activeShifts.length === 0 || activeShifts.some((s) => s.Activo || s.ACTIVO);
   const deltaColor =
-    !hasActiveShifts || accGoal === 0
+    !hasActiveShifts || goalNum <= 0
       ? '#008040'
-      : eficiencia >= 100
+      : effectivePercent >= 100
         ? '#008040'
-        : eficiencia >= 90
+        : effectivePercent >= 90
           ? '#eab308'
           : '#dc2626';
 
-  const displayValue = Math.min(Math.max(Number(eficiencia) || 0, 0), 100);
+  const displayValue = Math.min(Math.max(effectivePercent, 0), 100);
 
   const shifts = [
     { id: 'D', label: 'T1', value: totalTurno[0]?.contador ?? 0 },

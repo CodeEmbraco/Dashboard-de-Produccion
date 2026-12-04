@@ -3,7 +3,7 @@ import './CircularProgress.css';
 
 const CircularProgress = ({ percentage, color = '#008040' }) => {
   const radius = 20;
-  const strokeWidth = 3.5;
+  const strokeWidth = 5;
   const circumference = 2 * Math.PI * radius;
 
   const validPct = isNaN(percentage) || percentage === null ? 0 : Math.min(percentage, 100);

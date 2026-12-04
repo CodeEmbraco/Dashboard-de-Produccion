@@ -48,7 +48,9 @@ const ProductionRow = ({ row, motivos = [], onOpenModal, isMealHour, customMeta,
           backgroundColor: `${realColor}20`
         }}
       >
-        {row.real ?? 0}
+        <span className={row.enCurso ? 'real-value-pulse' : undefined}>
+          {row.real ?? 0}
+        </span>
       </td>
 
       <td style={{ fontSize: '0.85rem' }}>{row.modelos || '-'}</td>
