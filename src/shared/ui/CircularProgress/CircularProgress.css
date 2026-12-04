@@ -1,11 +1,12 @@
 .circular-progress-wrapper {
   position: relative;
-  width: clamp(48px, 3.2vw, 72px);
-  height: clamp(48px, 3.2vw, 72px);
+  width: clamp(62px, 4.3vw, 90px);
+  height: clamp(62px, 4.3vw, 90px);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  container-type: inline-size;
 }
 
 .circular-progress-svg {
@@ -16,8 +17,12 @@
 
 .circular-progress-text {
   position: absolute;
-  font-size: clamp(0.66rem, 0.56rem + 0.2vw, 0.94rem);
+  font-size: clamp(0.76rem, 0.62rem + 0.25vw, 1.08rem);
+  font-size: 19.5cqi;
   font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
   color: #0f172a;
   text-align: center;
   white-space: nowrap;

@@ -1,9 +1,12 @@
 import React from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { CircularProgress } from '@shared/ui';
 import fabricaImg from '@assets/fabrica_nidec.png';
 import sakamotoFeliImg from '@assets/reynosa/sakamoto feli.png';
 import placeholderImg from '@assets/placeholder.png';
 import './PlantSummarySidebar.css';
+
+const LINES_PER_PAGE = 4;
 
 const PlantSummarySidebar = ({
   linesData = [],
@@ -14,6 +17,21 @@ const PlantSummarySidebar = ({
   getTargetMeta,
   getStatusColor
 }) => {
+  const totalPages = Math.max(1, Math.ceil(linesData.length / LINES_PER_PAGE));
+  const currentPage = Math.min(
+    Math.floor(Math.max(0, currentIndex) / LINES_PER_PAGE),
+    totalPages - 1
+  );
+  const startIndex = currentPage * LINES_PER_PAGE;
+  const visibleLines = linesData.slice(startIndex, startIndex + LINES_PER_PAGE);
+
+  const handleGoToPage = (nextPage) => {
+    const clampedPage = Math.min(Math.max(nextPage, 0), totalPages - 1);
+    if (onSelectLine) {
+      onSelectLine(clampedPage * LINES_PER_PAGE);
+    }
+  };
+
   return (
     <aside className="sidebar-summary">
       <img src={sakamotoFeliImg} alt="Sakamoto Feli" className="zero-character" />
@@ -48,11 +66,12 @@ const PlantSummarySidebar = ({
           />
         </div>
 
-        {linesData.map((item, idx) => {
+        {visibleLines.map((item, localIdx) => {
+          const globalIdx = startIndex + localIdx;
           const targetItemMeta = getTargetMeta(item);
           const rawPct = targetItemMeta > 0 ? (item.total / targetItemMeta) * 100 : item.eficiencia;
           const pct = Math.min(100, Number(rawPct) || 0);
-          const isSelected = idx === currentIndex;
+          const isSelected = globalIdx === currentIndex;
           const statusColor = getStatusColor(item.total, targetItemMeta);
           const colorHex =
             statusColor === 'status-green'
@@ -65,7 +84,7 @@ const PlantSummarySidebar = ({
             <div
               key={item.id}
               className={`summary-item ${isSelected ? 'active-green-row' : ''}`}
-              onClick={() => onSelectLine(idx)}
+              onClick={() => onSelectLine(globalIdx)}
             >
               <div className="summary-item-left">
                 <div className="line-icon-circle green-icon-circle">
@@ -89,6 +108,46 @@ const PlantSummarySidebar = ({
           );
         })}
       </div>
+
+      {totalPages > 1 && (
+        <div className="sidebar-pagination" aria-label="Paginación de líneas">
+          <button
+            type="button"
+            className="sidebar-page-btn"
+            onClick={() => handleGoToPage(currentPage - 1)}
+            disabled={currentPage === 0}
+            aria-label="Página anterior"
+          >
+            <ChevronLeft size={18} />
+          </button>
+
+          <div className="sidebar-page-indicators">
+            {Array.from({ length: totalPages }, (_, pageIdx) => (
+              <button
+                key={pageIdx}
+                type="button"
+                className={`sidebar-page-dot ${pageIdx === currentPage ? 'active' : ''}`}
+                onClick={() => handleGoToPage(pageIdx)}
+                aria-label={`Ir a página ${pageIdx + 1}`}
+                aria-current={pageIdx === currentPage ? 'page' : undefined}
+              />
+            ))}
+            <span className="sidebar-page-counter">
+              {currentPage + 1} / {totalPages}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            className="sidebar-page-btn"
+            onClick={() => handleGoToPage(currentPage + 1)}
+            disabled={currentPage >= totalPages - 1}
+            aria-label="Página siguiente"
+          >
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      )}
     </aside>
   );
 };

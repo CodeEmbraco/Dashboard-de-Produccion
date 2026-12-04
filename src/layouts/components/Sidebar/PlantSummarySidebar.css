@@ -60,8 +60,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: clamp(5px, 0.55vh, 10px) clamp(6px, 0.6vw, 12px);
+  gap: clamp(8px, 0.7vw, 12px);
+  padding: clamp(6px, 0.65vh, 12px) clamp(8px, 0.7vw, 14px);
   border-radius: 12px;
   background: transparent;
   cursor: pointer;
@@ -87,8 +87,8 @@
 }
 
 .line-icon-circle {
-  width: clamp(34px, 2.4vw, 48px);
-  height: clamp(34px, 2.4vw, 48px);
+  width: clamp(38px, 2.6vw, 54px);
+  height: clamp(38px, 2.6vw, 54px);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -129,7 +129,7 @@
 }
 
 .line-info .line-name {
-  font-size: clamp(0.78rem, 0.68rem + 0.25vw, 1.08rem);
+  font-size: clamp(0.82rem, 0.72rem + 0.25vw, 1.15rem);
   font-weight: 800;
   color: #1e293b;
   text-transform: uppercase;
@@ -140,7 +140,7 @@
 }
 
 .line-val-group {
-  font-size: clamp(0.98rem, 0.84rem + 0.32vw, 1.35rem);
+  font-size: clamp(1.02rem, 0.88rem + 0.34vw, 1.42rem);
   font-weight: 800;
   line-height: 1.15;
 }
@@ -150,9 +150,75 @@
 }
 
 .line-meta {
-  font-size: clamp(0.76rem, 0.66rem + 0.22vw, 1.05rem);
+  font-size: clamp(0.8rem, 0.68rem + 0.24vw, 1.1rem);
   color: #64748b;
   font-weight: 700;
+}
+
+.sidebar-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: clamp(6px, 0.7vh, 10px);
+  margin-top: clamp(4px, 0.5vh, 8px);
+  border-top: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.sidebar-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(28px, 2vw, 34px);
+  height: clamp(28px, 2vw, 34px);
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-page-btn:hover:not(:disabled) {
+  background-color: #eaf6f0;
+  border-color: #008040;
+  color: #008040;
+}
+
+.sidebar-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sidebar-page-indicators {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-page-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: #cbd5e1;
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.sidebar-page-dot.active {
+  width: 20px;
+  background-color: #008040;
+}
+
+.sidebar-page-counter {
+  margin-left: 4px;
+  font-size: clamp(0.75rem, 0.66rem + 0.2vw, 0.95rem);
+  font-weight: 700;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 1023px) {
